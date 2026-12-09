@@ -22,6 +22,7 @@
       const button = document.querySelector("#google-sign-in");
       const signOut = document.querySelector("#google-sign-out");
       const account = document.querySelector("#account-summary");
+      const prompt = document.querySelector("#account-prompt");
       if (!button || !signOut || !account) return;
 
       if (!configured) {
@@ -45,12 +46,14 @@
         auth.onAuthStateChanged((user) => {
           if (user) {
             account.hidden = false;
+            if (prompt) prompt.hidden = true;
             account.textContent = user.displayName || user.email || "Google account";
             button.hidden = true;
             signOut.hidden = false;
             status("Berhasil masuk dengan Google.", "success");
           } else {
             account.hidden = true;
+            if (prompt) prompt.hidden = false;
             button.hidden = false;
             signOut.hidden = true;
             status("Belum masuk. Gunakan akun Google untuk melanjutkan.");
