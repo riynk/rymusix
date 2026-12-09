@@ -32,3 +32,11 @@
 ## Current implementation boundary
 
 This stage establishes CSS tokens and layout primitives only. It does not yet implement navigation editing, persistence, playback, streaming, authentication, or finished page components.
+
+
+## Temporary music-source decision
+
+- Initial source: **YouTube Music**, accepted as an ad-supported temporary destination.
+- RYMUSIX sends search terms to YouTube Music's web search in a new tab.
+- Playback, ads, sign-in, and recommendations remain on YouTube Music.
+- The current adapter is intentionally small and replaceable; it does not claim API access or embedded playback.
