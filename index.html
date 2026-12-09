@@ -4,31 +4,120 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="RYMUSIX — ruang musik milikmu.">
-  <title>RYMUSIX</title>
+  <meta name="description" content="RYMUSIX — ruang musik dengan perspektifmu sendiri.">
+  <title>RYMUSIX — Home</title>
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/home.css">
   <script src="js/app.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="site-header">
-      <a class="brand" href="/" aria-label="RYMUSIX — Beranda">RYMUSIX</a>
-      <!-- Header controls will be added after the visual identity is defined. -->
+      <a class="brand" href="#home" aria-label="RYMUSIX — Beranda">RYMUSIX<span class="brand-period">.</span></a>
+      <p class="header-note">A PERSONAL MUSIC SPACE</p>
     </header>
 
     <nav class="primary-navigation" aria-label="Navigasi utama">
-      <!-- Navigation items will be added in a later stage. -->
+      <a class="nav-link is-current" href="#home" aria-current="page"><span class="nav-index">01</span> Home</a>
+      <a class="nav-link" href="#explore"><span class="nav-index">02</span> Explore</a>
+      <a class="nav-link" href="#library"><span class="nav-index">03</span> Library</a>
+      <a class="nav-link" href="#playlists"><span class="nav-index">04</span> Playlists</a>
+      <a class="nav-customize" href="#navigation-note">Navigation settings <span aria-hidden="true">↗</span></a>
     </nav>
 
     <main id="main-content" class="main-content" tabindex="-1">
-      <!-- Page content will be developed in stages. -->
+      <section class="home-intro" id="home" aria-labelledby="home-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR MUSIC JOURNAL</p>
+          <h1 class="editorial-heading" id="home-title">Every sound<br>has a <em>place.</em></h1>
+          <p class="editorial-intro">A space for the music you return to, the sounds you discover, and the moments that stay with you.</p>
+        </div>
+        <div class="intro-art" role="img" aria-label="Komposisi abstrak editorial berbentuk piringan musik">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-disc"><span></span></div>
+          <p class="art-caption">SIDE A <span>·</span> THE BEGINNING</p>
+          <span class="art-number">01</span>
+        </div>
+      </section>
+
+      <section class="editorial-section listening-section" aria-labelledby="listening-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">START HERE / 001</p>
+            <h2 id="listening-title">Your listening space</h2>
+          </div>
+          <p class="section-aside">A collection that grows<br>with every listen.</p>
+        </div>
+        <div class="empty-collection">
+          <div class="empty-mark" aria-hidden="true">＋</div>
+          <div>
+            <h3>Your library begins here.</h3>
+            <p>Albums, artists, tracks, and playlists will find their home here once music sources are connected.</p>
+          </div>
+          <span class="empty-count">— / —</span>
+        </div>
+      </section>
+
+      <section class="editorial-section discovery-section" id="explore" aria-labelledby="discovery-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OPEN YOUR EARS / 002</p>
+            <h2 id="discovery-title">Room for discovery</h2>
+          </div>
+          <span class="section-number">02</span>
+        </div>
+        <div class="discovery-panel">
+          <div class="discovery-copy">
+            <p class="eyebrow">A NOTE TO THE CURIOUS</p>
+            <h3>Find something<br><em>unexpected.</em></h3>
+            <p>Explore will become the place for new music, artists, albums, and thoughtful recommendations.</p>
+          </div>
+          <div class="discovery-graphic" aria-hidden="true">
+            <span class="graphic-ring ring-a"></span>
+            <span class="graphic-ring ring-b"></span>
+            <span class="graphic-core"></span>
+            <span class="graphic-label">DISCOVER / 02</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-section collection-preview" id="library" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">KEEP WHAT MOVES YOU / 003</p>
+            <h2 id="library-title">Collected moments</h2>
+          </div>
+          <span class="section-number">03</span>
+        </div>
+        <div class="collection-grid">
+          <article class="collection-note">
+            <span class="note-index">A / 01</span>
+            <h3>Albums</h3>
+            <p>Full-length worlds, kept together.</p>
+          </article>
+          <article class="collection-note">
+            <span class="note-index">B / 02</span>
+            <h3>Artists</h3>
+            <p>The voices and minds behind the music.</p>
+          </article>
+          <article class="collection-note" id="playlists">
+            <span class="note-index">C / 03</span>
+            <h3>Playlists</h3>
+            <p>Your own sequence of moments.</p>
+          </article>
+        </div>
+      </section>
+
+      <p class="navigation-note" id="navigation-note">Navigation is a starting layout. Custom menu selection, ordering, and saving will be implemented as a separate feature.</p>
     </main>
 
     <footer class="site-footer">
-      <!-- Footer content will be defined when needed. -->
+      <span>RYMUSIX<span class="brand-period">.</span></span>
+      <span>BUILT AROUND YOUR LISTENING</span>
     </footer>
   </div>
 </body>
