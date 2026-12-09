@@ -12,6 +12,11 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/music-source.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="js/firebase-config.js" defer></script>
+  <script src="js/google-auth.js" defer></script>
   <script src="js/music-source.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
@@ -21,6 +26,19 @@
       <a class="brand" href="#home" aria-label="RYMUSIX — Beranda">RYMUSIX<span class="brand-period">.</span></a>
       <p class="header-note">A PERSONAL MUSIC SPACE</p>
     </header>
+
+    <section class="account-panel" aria-label="Akun RYMUSIX">
+      <div class="account-copy">
+        <p class="account-kicker">YOUR RYMUSIX ACCOUNT</p>
+        <p class="account-summary" id="account-summary" hidden></p>
+        <p class="account-summary" id="account-prompt">Sign in to RYMUSIX with your Google account.</p>
+      </div>
+      <div class="account-actions">
+        <button class="account-button" id="google-sign-in" type="button" disabled>Continue with Google</button>
+        <button class="account-button secondary" id="google-sign-out" type="button" hidden>Sign out</button>
+      </div>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite">Memeriksa konfigurasi login…</p>
+    </section>
 
     <nav class="primary-navigation" aria-label="Navigasi utama">
       <a class="nav-link is-current" href="#home" aria-current="page"><span class="nav-index">01</span> Home</a>
