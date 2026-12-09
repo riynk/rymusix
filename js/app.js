@@ -1,8 +1,9 @@
 /* RYMUSIX application entry point.
- * Keep this file framework-free. Feature modules can be introduced later.
+ * Home is currently a semantic, static foundation. Interactive product
+ * features will be added as separate, testable modules.
  */
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Application initialization will be added in a later stage.
+  // No playback or navigation settings are simulated at this stage.
 });
