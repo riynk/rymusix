@@ -1,0 +1,5 @@
+/* Global document defaults. Brand styling is intentionally not defined yet. */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
