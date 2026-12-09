@@ -1,0 +1,10 @@
+/* Structural layout only. No visual theme or component styling yet. */
+.app-shell {
+  min-height: 100vh;
+}
+.site-header,
+.primary-navigation,
+.main-content,
+.site-footer {
+  width: 100%;
+}
