@@ -2,77 +2,34 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090b12">
-  <meta name="description" content="RYMUSIX — ruang musik personal.">
-  <title>RYMUSIX — Your sound, your space</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090b12;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.09);--muted:#9297a8;--text:#f6f7fb;--accent:#a78bfa;--accent2:#70d6c3;--radius:22px}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(111,83,190,.19),transparent 34%),radial-gradient(ellipse at 0% 65%,rgba(50,145,133,.11),transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-    button,input{font:inherit}button{color:inherit;cursor:pointer}.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-    .sidebar{padding:30px 18px;border-right:1px solid var(--line);background:rgba(9,11,18,.62);backdrop-filter:blur(24px);position:sticky;top:0;height:100vh}
-    .brand{display:flex;align-items:center;gap:12px;padding:0 12px 34px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#b9a5ff,#67d7c3);display:grid;place-items:center;color:#10121b;font-weight:900;font-size:18px;box-shadow:0 8px 30px #9274e544}.brand strong{letter-spacing:.16em;font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em}
-    .nav-label{color:#6f7485;font-size:10px;letter-spacing:.18em;font-weight:700;padding:12px 13px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:13px;color:#aeb2c0;display:flex;gap:13px;align-items:center;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(90deg,rgba(167,139,250,.17),rgba(167,139,250,.04));color:white}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebar-note{position:absolute;bottom:24px;left:18px;right:18px;padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--panel);color:var(--muted);font-size:12px}
-    main{padding:28px clamp(20px,4vw,58px) 150px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:36px}.greeting{color:var(--muted);font-size:13px}.topbar h1{font-size:clamp(25px,3vw,34px);margin:3px 0 0;letter-spacing:-.04em}.top-actions{display:flex;gap:12px;align-items:center}.search{width:min(310px,34vw);border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:11px 14px;color:white;outline:none}.search:focus{border-color:#a78bfa88}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7d69c9,#3a9b8c);font-weight:700}
-    .hero{position:relative;overflow:hidden;min-height:270px;border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(25px,4vw,46px);display:flex;align-items:center;background:linear-gradient(105deg,rgba(38,31,68,.96),rgba(17,36,47,.86)),#24233a;box-shadow:0 22px 70px #0005}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:8%;top:-120px;background:radial-gradient(circle at 35% 35%,#d8caffaa,#8b6ee044 48%,transparent 70%);filter:blur(2px)}.hero-copy{position:relative;z-index:1;max-width:520px}.eyebrow{font-size:10px;letter-spacing:.22em;color:#c9baff;font-weight:800}.hero h2{font-size:clamp(32px,4vw,49px);line-height:1.06;letter-spacing:-.055em;margin:13px 0}.hero p{color:#c4c3d4;max-width:390px;margin:0 0 22px}.primary{border:0;border-radius:13px;padding:12px 19px;background:#eee8ff;color:#211b34;font-weight:750;box-shadow:0 7px 25px #0003}.primary:hover{transform:translateY(-1px)}
-    .section{margin-top:38px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.section h3{font-size:19px;letter-spacing:-.025em;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}.text-btn{border:0;background:none;color:#c4b4ff;font-size:12px}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.music-card{min-width:0;cursor:pointer}.cover{aspect-ratio:1;border-radius:17px;display:grid;place-items:center;font-size:40px;position:relative;overflow:hidden;border:1px solid #ffffff15;box-shadow:inset 0 0 45px #ffffff0c}.cover:before{content:"";position:absolute;inset:15%;border:1px solid #ffffff33;border-radius:50%;transform:rotate(-25deg) scaleX(.7)}.cover span{position:relative;filter:drop-shadow(0 4px 14px #0006)}.c1{background:linear-gradient(145deg,#514178,#c08eae)}.c2{background:linear-gradient(145deg,#174e59,#70b7a6)}.c3{background:linear-gradient(145deg,#3d315e,#8e79ca)}.c4{background:linear-gradient(145deg,#69422d,#d99c65)}.c5{background:linear-gradient(145deg,#263d66,#7598d3)}.music-card strong{display:block;font-size:13px;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.music-card small{color:var(--muted);font-size:11px}
-    .mix-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.glass-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:19px;backdrop-filter:blur(18px)}.track{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff0b}.track:last-child{border:0}.track-art{width:43px;height:43px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#68528d,#347d78)}.track-info{flex:1;min-width:0}.track-info strong,.track-info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-info strong{font-size:12px}.track-info small{font-size:11px;color:var(--muted)}.track button{border:0;background:transparent;color:#c5b8f4;font-size:17px}
-    .player{position:fixed;z-index:5;bottom:16px;left:calc(248px + 24px);right:24px;max-width:calc(1500px - 296px);margin:auto;border:1px solid #ffffff20;border-radius:20px;background:rgba(20,22,33,.88);backdrop-filter:blur(28px);box-shadow:0 15px 60px #0009;padding:12px 17px;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:16px}.now{display:flex;align-items:center;gap:11px;min-width:0}.now-art{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#8e75c6,#398e86);display:grid;place-items:center}.now strong,.now small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now strong{font-size:12px}.now small{color:var(--muted);font-size:10px}.controls{text-align:center}.control-buttons{display:flex;justify-content:center;align-items:center;gap:20px}.control-buttons button{background:none;border:0;font-size:17px;color:#d9d7e3}.control-buttons .play{width:34px;height:34px;border-radius:50%;background:#eee8ff;color:#211b34;font-size:14px}.progress{height:3px;background:#ffffff20;border-radius:8px;margin-top:8px;overflow:hidden}.progress span{display:block;width:28%;height:100%;background:linear-gradient(90deg,#b6a1ff,#71d6c1)}.player-extra{text-align:right;color:var(--muted);font-size:12px}.mobile-nav{display:none}
-    .page{display:none}.page.active{display:block}.empty-state{padding:55px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:20px}
-    @media(max-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards .music-card:nth-child(n+4){display:none}.player{grid-template-columns:1fr 1fr;left:20px;right:20px}.player-extra{display:none}}
-    @media(max-width:700px){.app{display:block}.sidebar{display:none}main{padding:20px 17px 150px}.topbar{margin-bottom:24px}.topbar h1{font-size:25px}.search{width:42px;padding:10px;font-size:0}.search:focus{width:180px;font-size:13px}.hero{min-height:245px;border-radius:22px}.hero:after{right:-30%;opacity:.6}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards .music-card:nth-child(n+4){display:block}.mix-grid{grid-template-columns:1fr}.player{bottom:75px;left:10px;right:10px;padding:10px 12px;grid-template-columns:1fr auto;gap:8px}.controls{text-align:right}.control-buttons{gap:12px}.control-buttons button:nth-child(1),.control-buttons button:nth-child(3){display:none}.progress{display:none}.mobile-nav{position:fixed;z-index:6;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:rgba(11,13,21,.94);border-top:1px solid var(--line);backdrop-filter:blur(20px)}.mobile-nav button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center}.mobile-nav button.active{color:#c7b8ff}.mobile-nav b{font-size:18px;font-weight:400}}
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="RYMUSIX — ruang musik milikmu.">
+  <title>RYMUSIX</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand"><div class="logo">R</div><div><strong>RYMUSIX</strong><small>YOUR SOUND. YOUR SPACE.</small></div></div>
-    <div class="nav-label">MENU UTAMA</div>
-    <nav class="nav" aria-label="Navigasi utama">
-      <button class="active" data-page="home"><span class="ico">⌂</span>Beranda</button>
-      <button data-page="explore"><span class="ico">⌕</span>Jelajahi</button>
-      <button data-page="library"><span class="ico">▤</span>Koleksi</button>
-      <button data-page="playlists"><span class="ico">♫</span>Playlist</button>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="RYMUSIX — Beranda">RYMUSIX</a>
+      <!-- Header controls will be added after the visual identity is defined. -->
+    </header>
+
+    <nav class="primary-navigation" aria-label="Navigasi utama">
+      <!-- Navigation items will be added in a later stage. -->
     </nav>
-    <div class="nav-label" style="margin-top:25px">RUANG KAMU</div>
-    <nav class="nav"><button data-page="liked"><span class="ico">♡</span>Lagu disukai</button><button data-page="recent"><span class="ico">◷</span>Terakhir diputar</button></nav>
-    <div class="sidebar-note"> <b style="color:#e8e3f7">Made for your rhythm.</b><br>Antarmuka awal RYMUSIX. Fitur streaming dan akun akan dihubungkan pada tahap berikutnya.</div>
-  </aside>
-  <main>
-    <header class="topbar"><div><div class="greeting">SELAMAT DATANG DI RYMUSIX</div><h1 id="pageTitle">Temukan ritmemu.</h1></div><div class="top-actions"><input class="search" id="search" placeholder="Cari lagu, artis, album..." aria-label="Cari musik"><div class="avatar">R</div></div></header>
-    <section class="page active" id="home">
-      <div class="hero"><div class="hero-copy"><div class="eyebrow">A NEW WAY TO FEEL MUSIC</div><h2>Musik yang mengerti<br>suasana hatimu.</h2><p>Temukan lagu, bangun koleksi, dan nikmati setiap momen dengan ruang musik milikmu sendiri.</p><button class="primary" data-go="explore">Jelajahi musik&nbsp; ↗</button></div></div>
-      <section class="section"><div class="section-head"><div><h3>Dipilih untukmu</h3><div class="sub">Pilihan suasana untuk menemani harimu</div></div><button class="text-btn" data-go="explore">Lihat semua</button></div>
-        <div class="cards">
-          <article class="music-card" data-track="Midnight Memories"><div class="cover c1"><span>☾</span></div><strong>Midnight Memories</strong><small>Night Drive Mix</small></article>
-          <article class="music-card" data-track="Soft Horizons"><div class="cover c2"><span>〰</span></div><strong>Soft Horizons</strong><small>Chill Collection</small></article>
-          <article class="music-card" data-track="Velvet Skies"><div class="cover c3"><span>✧</span></div><strong>Velvet Skies</strong><small>Dream Pop Mix</small></article>
-          <article class="music-card" data-track="Golden Hour"><div class="cover c4"><span>☼</span></div><strong>Golden Hour</strong><small>Acoustic Mood</small></article>
-          <article class="music-card" data-track="Blue Frequency"><div class="cover c5"><span>◉</span></div><strong>Blue Frequency</strong><small>Focus & Flow</small></article>
-        </div>
-      </section>
-      <section class="section"><div class="section-head"><div><h3>Putar kembali</h3><div class="sub">Lanjutkan perjalanan musikmu</div></div></div><div class="mix-grid"><div class="glass-panel"><div class="track"><div class="track-art">♫</div><div class="track-info"><strong>Midnight Memories</strong><small>RYMUSIX Mix · 24 lagu</small></div><button aria-label="Putar" data-track="Midnight Memories">▶</button></div><div class="track"><div class="track-art">✧</div><div class="track-info"><strong>Soft Horizons</strong><small>Chill Collection · 18 lagu</small></div><button aria-label="Putar" data-track="Soft Horizons">▶</button></div><div class="track"><div class="track-art">☼</div><div class="track-info"><strong>Golden Hour</strong><small>Acoustic Mood · 16 lagu</small></div><button aria-label="Putar" data-track="Golden Hour">▶</button></div></div><div class="glass-panel"><div class="eyebrow">YOUR PERSONAL SPACE</div><h3 style="margin:9px 0">Koleksi musikmu</h3><p class="sub" style="line-height:1.8">Album, playlist, lagu favorit, dan riwayat putar akan tersusun di satu tempat.</p><button class="text-btn" data-go="library">Buka koleksi →</button></div></div></section>
-    </section>
-    <section class="page" id="explore"><div class="glass-panel"><h3>Jelajahi musik</h3><p class="sub">Cari lagu atau artis favoritmu melalui kolom pencarian di atas.</p><div id="searchResults" class="empty-state">Mulai ketik untuk mencari di katalog demo.</div></div></section>
-    <section class="page" id="library"><div class="glass-panel"><h3>Koleksi kamu</h3><p class="sub">Semua musik yang kamu simpan, dalam satu ruang.</p><div class="empty-state">Koleksimu masih kosong.<br>Musik yang disimpan akan muncul di sini.</div></div></section>
-    <section class="page" id="playlists"><div class="glass-panel"><h3>Playlist</h3><p class="sub">Ruang untuk menyusun soundtrack versimu.</p><div class="empty-state">Belum ada playlist. Buat playlist setelah fitur koleksi diaktifkan.</div></div></section>
-    <section class="page" id="liked"><div class="glass-panel"><h3>Lagu disukai</h3><div class="empty-state">Lagu favoritmu akan tersimpan di sini.</div></div></section>
-    <section class="page" id="recent"><div class="glass-panel"><h3>Terakhir diputar</h3><div class="empty-state">Riwayat pemutaran akan muncul di sini.</div></div></section>
-  </main>
-</div>
-<div class="player"><div class="now"><div class="now-art">♫</div><div style="min-width:0"><strong id="trackName">Pilih musik untuk memulai</strong><small id="trackArtist">RYMUSIX PLAYER</small></div></div><div class="controls"><div class="control-buttons"><button aria-label="Sebelumnya">◁</button><button class="play" id="playBtn" aria-label="Putar atau jeda">▶</button><button aria-label="Berikutnya">▷</button></div><div class="progress"><span></span></div></div><div class="player-extra">♡ &nbsp; ⋯</div></div>
-<nav class="mobile-nav" aria-label="Navigasi seluler"><button class="active" data-page="home"><b>⌂</b>Beranda</button><button data-page="explore"><b>⌕</b>Jelajahi</button><button data-page="library"><b>▤</b>Koleksi</button><button data-page="playlists"><b>♫</b>Playlist</button></nav>
-<script>
-  const titles={home:'Temukan ritmemu.',explore:'Jelajahi musik.',library:'Koleksi kamu.',playlists:'Playlist kamu.',liked:'Lagu disukai.',recent:'Terakhir diputar.'};
-  function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id]||'RYMUSIX';}
-  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-  let playing=false;const playBtn=document.getElementById('playBtn');
-  function chooseTrack(name){document.getElementById('trackName').textContent=name;document.getElementById('trackArtist').textContent='Demo interface · Audio belum terhubung';playing=true;playBtn.textContent='Ⅱ';}
-  document.querySelectorAll('[data-track]').forEach(b=>b.addEventListener('click',()=>chooseTrack(b.dataset.track)));
-  playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Ⅱ':'▶';});
-  const search=document.getElementById('search'),results=document.getElementById('searchResults');
-  search.addEventListener('input',()=>{showPage('explore');const q=search.value.trim();results.textContent=q?'Pencarian “'+q+'” siap dihubungkan ke katalog musik.':'Mulai ketik untuk mencari di katalog demo.';});
-</script>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- Page content will be developed in stages. -->
+    </main>
+
+    <footer class="site-footer">
+      <!-- Footer content will be defined when needed. -->
+    </footer>
+  </div>
 </body>
 </html>
