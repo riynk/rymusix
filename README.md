@@ -1,45 +1,37 @@
 # RYMUSIX
 
-RYMUSIX is being built from the ground up using plain HTML, CSS, and JavaScript.
+RYMUSIX is an original music-first web app foundation built with plain HTML, CSS, and JavaScript.
 
-## Current foundation
+## Current interface
 
-- Semantic HTML document structure
-- Separate CSS files for reset, design tokens, global defaults, layout, and Home styling
-- Framework-free JavaScript entry point
-- Dedicated asset folders for images, icons, and fonts
-- Temporary YouTube Music search handoff through a small music-source adapter
+- A simple four-destination layout: Home, Explore, Library, and Playlists.
+- Desktop sidebar navigation and mobile bottom navigation.
+- System-aware light and dark themes.
+- Search field available at the top of the app.
+- Mood and quick-search shortcuts.
+- Separate Library and Playlists views with honest empty states.
 
-## Temporary music source
+## Temporary music source: YouTube Music
 
-YouTube Music is the initial external music destination. Searching from RYMUSIX opens the corresponding YouTube Music search in a new tab. Users choose and play music on YouTube Music, where ads may appear.
+Searches are handed off to YouTube Music in a new browser tab. YouTube Music currently handles the music catalog, account access, playback, ads, recommendations, and listening history.
 
-This is **not** native in-app playback, a YouTube Music API integration, or a streaming backend. RYMUSIX does not currently control playback, read the user's YouTube Music account, or retrieve playlists. Keeping the source behind `js/music-source.js` makes a future provider change easier.
-
-## Google account sign-in
-
-A Google sign-in interface and Firebase Authentication flow are included. To activate it:
-
-1. Create or select a project in the Firebase Console.
-2. Add a Web app and copy its Firebase web configuration into `js/firebase-config.js`. The web config is public; never put service-account credentials in this file.
-3. In Firebase Authentication, enable the Google provider.
-4. Add the deployed site hostname to Authentication > Settings > Authorized domains.
-5. Deploy over HTTPS and test sign-in and sign-out.
-
-Until these project-specific steps are completed, the Google button remains disabled and the page explains that setup is required. This repository change does not create a Firebase project or enable Google provider on the user's behalf. Google sign-in authenticates the RYMUSIX account only; it does not sign the user into YouTube Music or grant YouTube Music playback/API access.
+This is **not** native in-app playback, an official YouTube Music API integration, or playlist synchronization. RYMUSIX does not currently control a YouTube Music session or read a user's YouTube Music account. The provider adapter remains isolated in js/music-source.js so the source can be changed later.
 
 ## Project principles
 
-- Build the structure before the visual design.
-- Create an original RYMUSIX visual identity.
-- Keep markup, styles, and behavior separate.
-- Add product features incrementally and verify them as they are implemented.
-- Use external music services transparently; do not simulate unavailable integrations.
+- The app should open directly into music, not a promotional landing page.
+- Primary interactions should stay familiar and easy to find.
+- Editorial character belongs in typography and restrained visual details; it must not make the layout complicated.
+- Keep the visual identity original to RYMUSIX.
+- Do not present mock playback, fake listening history, or unsynced playlists as real functionality.
+- Implement and verify features incrementally.
 
-## Development status
+## Current limitations
 
-**Stage 3 — Temporary music-source handoff:** implemented as a YouTube Music search form that opens search results externally.
+- Search handoff to YouTube Music works from the search field and mood shortcuts.
+- Native playback and a mini-player are not implemented.
+- Listening history, liked songs, library sync, and playlist creation/sync are not implemented.
+- Navigation is currently four fixed destinations. User-configurable four/five-item navigation and reordering remain future work.
+- Google sign-in is not shown in the current interface. The previous Firebase client files remain in the repository but are not connected to this UI; an actual Firebase project and provider configuration would be required before enabling account features.
 
-**Still future work:** in-app playback, provider APIs, YouTube Music account integration, playlist synchronization, configurable navigation, and full library features. Firebase Google sign-in UI and client flow are present but require Firebase project configuration before use.
-
-No native playback or device-level testing is claimed.
+No native streaming or device-level playback testing is claimed.

@@ -1,42 +1,47 @@
 # RYMUSIX — Design Foundation
 
-## Approved direction
+## Product direction
 
-- Theme mode: **System**. Follow the operating system's light/dark preference by default.
-- Visual character: **Editorial**. Strong typographic hierarchy, generous spacing, deliberate composition, and artwork-led moments.
-- Navigation: **Customizable**. Users can choose four or five destinations and reorder them. Home is mandatory and always remains first.
+RYMUSIX is a music app first. Users should be able to open the app, search for music, and reach familiar music destinations without passing through a large promotional hero or decorative landing page.
 
-## Theme principles
+## Approved visual foundations
 
-- Light and dark are designed as complete palettes, not simple color inversions.
-- Components consume semantic tokens such as canvas, surface, text, muted text, border, and accent.
-- The initial default is `prefers-color-scheme`; explicit `data-theme="light"` and `data-theme="dark"` overrides are reserved for a future theme setting.
-- Respect reduced-motion preferences and maintain visible keyboard focus.
+- **Theme:** System. Follow the operating system's light/dark preference by default.
+- **Visual character:** Editorial, used lightly for typography and visual tone only. It must not dictate complicated layouts or oversized magazine-style sections.
+- **Navigation:** Customizable in a later implementation stage. The agreed behavior is four or five destinations, selectable and reorderable by the user, with Home mandatory and pinned first.
+- **Identity:** Original RYMUSIX branding, not a copy of Spotify, YouTube Music, or Koda.
 
-## Editorial layout principles
+## Current information architecture
 
-- Use a clear display typeface for large editorial headlines and a highly readable system sans-serif for interface text.
-- Prioritize album artwork and other music imagery as content, not decoration.
-- Use asymmetry and varied content scale selectively; keep controls and navigation predictable.
-- On narrow screens, use a compact top header and bottom navigation in the eventual application shell.
-- On wide screens, use a persistent side navigation and a wider editorial content canvas.
+The first app shell uses four familiar destinations:
 
-## Custom navigation behavior
+1. Home
+2. Explore
+3. Library
+4. Playlists
 
-- Provide a four-item or five-item navigation configuration.
-- Allow users to select available destinations and reorder them.
-- Home is required and pinned to position one; it cannot be hidden or moved.
-- Persist the user's selection locally in a later implementation stage.
-- Keep navigation configuration separate from page rendering so the menu can evolve without rewriting the shell.
+Now Playing and the mini-player should become available when real playback is integrated; they should not pretend to play audio before that exists.
+
+## Interface principles
+
+- Put search near the top and make it easy to reach.
+- Put real music content and artwork ahead of abstract decoration.
+- Keep controls, navigation, and empty states predictable.
+- Use concise headings, readable text, and restrained spacing.
+- Use a desktop sidebar and mobile bottom navigation.
+- Keep the light and dark palettes as complete themes.
+- Respect reduced-motion preferences and visible keyboard focus.
+
+## Temporary music source
+
+- Initial source: **YouTube Music**, accepted as an ad-supported temporary destination.
+- Search from RYMUSIX opens YouTube Music search results in a new tab.
+- The catalog, playback, ads, recommendations, authentication, and history remain on YouTube Music.
+- This implementation does not claim an official YouTube Music API, embedded playback, account access, or playlist synchronization.
+- Keep the source behind js/music-source.js so it can be replaced later.
 
 ## Current implementation boundary
 
-This stage establishes CSS tokens and layout primitives only. It does not yet implement navigation editing, persistence, playback, streaming, authentication, or finished page components.
+Implemented: the simple four-section app shell, search handoff, mood shortcuts, and responsive navigation.
 
-
-## Temporary music-source decision
-
-- Initial source: **YouTube Music**, accepted as an ad-supported temporary destination.
-- RYMUSIX sends search terms to YouTube Music's web search in a new tab.
-- Playback, ads, sign-in, and recommendations remain on YouTube Music.
-- The current adapter is intentionally small and replaceable; it does not claim API access or embedded playback.
+Not implemented yet: native playback, mini-player, YouTube Music account integration, listening history, library sync, playlist management, or configurable/reorderable navigation.
