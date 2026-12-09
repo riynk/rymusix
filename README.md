@@ -18,6 +18,6 @@ RYMUSIX is being built from the ground up using plain HTML, CSS, and JavaScript.
 
 ## Development status
 
-**Stage 1 — Base structure:** in progress.
+**Stage 2 — Editorial Home foundation:** implemented as a static responsive layout.\n\nThe Home page establishes the editorial hierarchy, discovery and collection sections, system-aware light/dark styling, and a preliminary four-destination navigation shell. Navigation customization and music functionality remain future work.
 
 No music playback, streaming, account system, or finished visual theme is implemented yet.
