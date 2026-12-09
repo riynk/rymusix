@@ -16,6 +16,18 @@ YouTube Music is the initial external music destination. Searching from RYMUSIX 
 
 This is **not** native in-app playback, a YouTube Music API integration, or a streaming backend. RYMUSIX does not currently control playback, read the user's YouTube Music account, or retrieve playlists. Keeping the source behind `js/music-source.js` makes a future provider change easier.
 
+## Google account sign-in
+
+A Google sign-in interface and Firebase Authentication flow are included. To activate it:
+
+1. Create or select a project in the Firebase Console.
+2. Add a Web app and copy its Firebase web configuration into `js/firebase-config.js`. The web config is public; never put service-account credentials in this file.
+3. In Firebase Authentication, enable the Google provider.
+4. Add the deployed site hostname to Authentication > Settings > Authorized domains.
+5. Deploy over HTTPS and test sign-in and sign-out.
+
+Until these project-specific steps are completed, the Google button remains disabled and the page explains that setup is required. This repository change does not create a Firebase project or enable Google provider on the user's behalf. Google sign-in authenticates the RYMUSIX account only; it does not sign the user into YouTube Music or grant YouTube Music playback/API access.
+
 ## Project principles
 
 - Build the structure before the visual design.
@@ -28,6 +40,6 @@ This is **not** native in-app playback, a YouTube Music API integration, or a st
 
 **Stage 3 — Temporary music-source handoff:** implemented as a YouTube Music search form that opens search results externally.
 
-**Still future work:** in-app playback, provider APIs, account integration, playlist synchronization, configurable navigation, and full library features.
+**Still future work:** in-app playback, provider APIs, YouTube Music account integration, playlist synchronization, configurable navigation, and full library features. Firebase Google sign-in UI and client flow are present but require Firebase project configuration before use.
 
 No native playback or device-level testing is claimed.
