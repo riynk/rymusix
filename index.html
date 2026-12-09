@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/music-source.css">
+  <script src="js/music-source.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -42,6 +44,23 @@
           <p class="art-caption">SIDE A <span>·</span> THE BEGINNING</p>
           <span class="art-number">01</span>
         </div>
+      </section>
+
+      <section class="music-source-section" aria-labelledby="music-source-title">
+        <div class="music-source-heading">
+          <div>
+            <p class="eyebrow">TEMPORARY MUSIC SOURCE / 001</p>
+            <h2 id="music-source-title">Listen with YouTube Music.</h2>
+            <p class="music-source-description">Search opens YouTube Music in a new tab. Sign in there if needed, then choose and play music on YouTube Music.</p>
+          </div>
+          <span class="source-status">EXTERNAL SOURCE</span>
+        </div>
+        <form class="music-search" id="music-search" action="https://music.youtube.com/search" method="get" target="_blank" rel="noopener noreferrer">
+          <label class="visually-hidden" for="music-query">Search songs, artists, or albums on YouTube Music</label>
+          <input id="music-query" name="q" type="search" placeholder="Search songs, artists, albums…" required autocomplete="off">
+          <button type="submit">Search <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="music-source-footnote">YouTube Music may show ads. Playback, account access, and recommendations are currently handled by YouTube Music—not inside RYMUSIX.</p>
       </section>
 
       <section class="editorial-section listening-section" aria-labelledby="listening-title">
