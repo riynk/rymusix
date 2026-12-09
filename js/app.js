@@ -20,7 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const heading = page.querySelector("h1");
     document.title = heading ? "RYMUSIX — " + heading.textContent.trim() : "RYMUSIX";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    window.scrollTo({ top: 0, behavior: motionPreference });
   }
 
   function searchMusic(rawQuery) {
