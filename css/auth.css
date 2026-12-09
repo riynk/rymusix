@@ -1,0 +1,13 @@
+
+/* Account sign-in panel */
+.account-panel { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; margin:1.25rem 0 2rem; padding:1rem 1.1rem; border:1px solid var(--color-border); background:var(--color-surface); }
+.account-copy { flex:1 1 14rem; min-width:0; }
+.account-kicker { margin:0 0 .2rem; color:var(--color-text-muted); font-family:var(--font-mono); font-size:.62rem; letter-spacing:.12em; }
+.account-summary { margin:0; font-size:.9rem; }
+.account-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+.account-button { padding:.65rem 1rem; border:1px solid var(--color-text); background:var(--color-text); color:var(--color-canvas); cursor:pointer; font-size:.82rem; }
+.account-button.secondary { background:transparent; color:var(--color-text); }
+.account-button:disabled { cursor:not-allowed; opacity:.5; }
+.auth-status { flex-basis:100%; margin:0; color:var(--color-text-muted); font-size:.75rem; }
+.auth-status[data-kind="success"] { color:var(--color-accent); }
+.auth-status[data-kind="error"], .auth-status[data-kind="setup"] { color:var(--color-text-muted); }
