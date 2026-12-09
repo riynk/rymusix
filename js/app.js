@@ -1,9 +1,27 @@
-/* RYMUSIX application entry point.
- * Home is currently a semantic, static foundation. Interactive product
- * features will be added as separate, testable modules.
- */
+/* RYMUSIX application entry point. */
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-  // No playback or navigation settings are simulated at this stage.
+  const searchForm = document.querySelector("#music-search");
+  const queryInput = document.querySelector("#music-query");
+
+  if (!searchForm || !queryInput || !window.RymusixMusicSource) return;
+
+  searchForm.addEventListener("submit", (event) => {
+    const query = queryInput.value.trim();
+    if (!query) {
+      event.preventDefault();
+      queryInput.focus();
+      return;
+    }
+
+    // Open synchronously from the user's submit gesture. Keep native form
+    // navigation as a fallback when the adapter script is unavailable.
+    event.preventDefault();
+    window.open(
+      window.RymusixMusicSource.createSearchUrl(query),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  });
 });
