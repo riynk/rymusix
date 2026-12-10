@@ -600,18 +600,9 @@ fun HomeScreen(
     var addAuthAsNewProfile by remember { mutableStateOf(false) }
     var showAccountSheet by remember { mutableStateOf(false) }
 
-    // The avatar always opens the profile switcher now, signed in or not: with
-    // device-only profiles there is always something to switch between, and
-    // sending a signed-out user straight to a Google login was the app assuming
-    // an account is the only way to have an identity.
-    // In music mode the profile picture opens the Koda profile; holding it,
-    // there and everywhere, is the account switcher. Video mode keeps the
-    // tap as the switcher: its profile is the account, and the screen is
-    // about listening.
-    var showProfileScreen by remember { mutableStateOf(false) }
-    val onProfileClick: () -> Unit = {
-        if (videoMode) showAccountSheet = true else showProfileScreen = true
-    }
+    // Profile action now opens account switching directly; Koda's separate
+    // profile presentation is removed while profile data remains in data/.
+    val onProfileClick: () -> Unit = { showAccountSheet = true }
 
     val backgroundColor = MaterialTheme.colorScheme.background
     
@@ -2166,7 +2157,7 @@ fun HomeScreen(
         // the dialog still opens on its own once per release.
         androidx.compose.animation.AnimatedVisibility(
             visible = updateResult is UpdateResult.UpdateAvailable &&
-                selectedTab == 0 && !showPlayerSheet && !hasExpandedVideoPlayer && !showProfileScreen,
+                selectedTab == 0 && !showPlayerSheet && !hasExpandedVideoPlayer,
             enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(
                 initialScale = 0.8f,
                 animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
@@ -2211,31 +2202,6 @@ fun HomeScreen(
             }
         }
 
-        // The Koda profile, over everything on Home including the mini
-        // player and the navigation bar: it is a full screen, hosted here
-        // rather than on a route because the switcher sheet it hands to
-        // lives in this composable.
-        androidx.compose.animation.AnimatedVisibility(
-            visible = showProfileScreen,
-            enter = androidx.compose.animation.fadeIn() +
-                androidx.compose.animation.slideInVertically(
-                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                ) { it / 10 },
-            exit = androidx.compose.animation.fadeOut() +
-                androidx.compose.animation.slideOutVertically { it / 10 }
-        ) {
-            com.ivor.ivormusic.ui.profile.KodaProfileScreen(
-                onBack = { showProfileScreen = false },
-                onSwitchProfile = {
-                    showProfileScreen = false
-                    showAccountSheet = true
-                },
-                onOpenStats = {
-                    showProfileScreen = false
-                    onNavigateToStats()
-                }
-            )
-        }
     }
     }
 
