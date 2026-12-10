@@ -12,7 +12,7 @@ RYMUSIX masih merupakan fondasi web/PWA, bukan pengganti Koda. Perubahan pada ta
 | Area | Koda | Status RYMUSIX | Catatan |
 |---|---|---|---|
 | Cari lagu | Ya | Parsial | Adapter pencarian lagu sudah ada; masih bergantung pada InnerTube tidak resmi dan belum diuji live terhadap layanan YouTube saat deploy. |
-| Cari album, artis, playlist | Ya | Parsial | Kategori katalog sudah ditambahkan. Hasil kategori selain lagu masih membuka halaman detail YouTube Music; halaman detail dan daftar lagu belum disajikan penuh di RYMUSIX. |
+| Cari album, artis, playlist | Ya | Parsial | Kategori katalog sudah ditambahkan. Hasil kategori selain lagu dapat dipakai untuk memulai pencarian lagu terkait di RYMUSIX; halaman detail dan daftar lagu belum disajikan penuh di dalam aplikasi. |
 | Putar musik | Ya | Parsial | Menggunakan YouTube IFrame Player. Pemutaran dibatasi aturan embed, iklan, ketersediaan, dan perilaku browser; bukan audio engine mandiri. |
 | Antrean | Ya | Parsial | Antrean lokal bisa ditambah, dihapus, dipindah naik/turun, dan lanjut otomatis saat player mengirim status selesai. Belum ada radio/AutoMix atau sinkronisasi antrean akun. |
 | Suka dan riwayat | Ya | Parsial | Tersimpan di browser. Riwayat baru dicatat ketika player melaporkan playback dimulai. Tidak sinkron ke akun. |
@@ -36,7 +36,7 @@ RYMUSIX masih merupakan fondasi web/PWA, bukan pengganti Koda. Perubahan pada ta
 
 1. Endpoint katalog sekarang menerima jenis pencarian song, album, artist, dan playlist.
 2. Cache pencarian dipisah berdasarkan jenis dan query, sehingga hasil antar kategori tidak tercampur.
-3. UI Jelajahi sekarang menyediakan filter Lagu, Album, Artis, dan Playlist. Hasil album/artis/playlist diberi tautan ke halaman detail YouTube Music; detail penuh di dalam RYMUSIX belum diklaim tersedia.
+3. UI Jelajahi sekarang menyediakan filter Lagu, Album, Artis, dan Playlist. Dari hasil album/artis/playlist, pengguna dapat memulai pencarian lagu terkait tanpa keluar dari RYMUSIX; detail koleksi penuh belum tersedia.
 4. Antrean sekarang memiliki kontrol hapus dan pindah urutan. Memilih lagu dari halaman antrean menghapus lagu itu dari antrean sebelum memutarnya.
 5. Penambahan lagu ke playlist tidak lagi diam-diam memilih playlist pertama ketika ada beberapa playlist. Pengguna dapat memilih tujuan.
 6. Riwayat hanya mencatat lagu setelah pemutar memberi status mulai diputar; menekan lagu yang gagal dimuat tidak otomatis dicatat sebagai riwayat.
