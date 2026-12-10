@@ -67,7 +67,7 @@ function actionButton(label, title, handler, extra = "") {
   button.addEventListener("click", handler);
   return button;
 }
-function trackRow(track, options = {}) {
+function trackRow(track, options = {}, index = 0) {
   const row = document.createElement("article");
   row.className = "track-row";
   const img = document.createElement("img");
@@ -85,19 +85,32 @@ function trackRow(track, options = {}) {
   const subtitle = document.createElement("span");
   subtitle.textContent = [track.artist, track.album].filter(Boolean).join(" · ") || "Artis tidak diketahui";
   main.append(title, subtitle);
-  main.addEventListener("click", () => playTrack(track));
+  main.addEventListener("click", () => {
+    if (options.queue) {
+      state.queue.splice(index, 1);
+      saveAll();
+      renderQueue();
+    }
+    playTrack(track);
+  });
   const duration = document.createElement("span");
   duration.className = "track-duration";
   duration.textContent = track.duration || (track.durationSec ? timeLabel(track.durationSec) : "");
   const actions = document.createElement("div");
   actions.className = "track-actions";
-  actions.append(actionButton("＋", "Tambahkan ke antrean", () => addToQueue(track)));
-  const liked = actionButton(isLiked(track) ? "♥" : "♡", "Sukai lagu", () => toggleLike(track), isLiked(track) ? "is-liked" : "");
-  actions.append(liked);
-  if (options.playlistId) {
-    actions.append(actionButton("×", "Hapus dari playlist", () => removeFromPlaylist(options.playlistId, track.id)));
+  if (options.queue) {
+    actions.append(actionButton("↑", "Naikkan lagu dalam antrean", () => moveQueueItem(index, -1)));
+    actions.append(actionButton("↓", "Turunkan lagu dalam antrean", () => moveQueueItem(index, 1)));
+    actions.append(actionButton("×", "Hapus dari antrean", () => removeQueueItem(track.id)));
   } else {
-    actions.append(actionButton("▤", "Tambahkan ke playlist", () => addTrackToPlaylist(track)));
+    actions.append(actionButton("＋", "Tambahkan ke antrean", () => addToQueue(track)));
+    const liked = actionButton(isLiked(track) ? "♥" : "♡", "Sukai lagu", () => toggleLike(track), isLiked(track) ? "is-liked" : "");
+    actions.append(liked);
+    if (options.playlistId) {
+      actions.append(actionButton("×", "Hapus dari playlist", () => removeFromPlaylist(options.playlistId, track.id)));
+    } else {
+      actions.append(actionButton("▤", "Tambahkan ke playlist", () => addTrackToPlaylist(track)));
+    }
   }
   row.append(img, main, duration, actions);
   return row;
@@ -109,7 +122,7 @@ function renderList(host, tracks, emptyText, options) {
     host.textContent = emptyText;
     return;
   }
-  tracks.forEach((track) => host.append(trackRow(track, options)));
+  tracks.forEach((track, index) => host.append(trackRow(track, options, index)));
 }
 function renderNav() {
   for (const host of [$("#desktop-nav"), $("#mobile-nav")]) {
