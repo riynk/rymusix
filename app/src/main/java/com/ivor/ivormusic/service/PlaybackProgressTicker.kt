@@ -24,7 +24,7 @@ internal class PlaybackProgressTicker(
     private val scope: CoroutineScope,
     private val player: () -> Player,
     private val liveUpdate: () -> MusicProgressLiveUpdate?,
-    private val publishWidgets: () -> Unit,
+    private val publishPlaybackSnapshot: () -> Unit,
     private val checkpoint: () -> Unit,
 ) {
     private var job: Job? = null
@@ -32,7 +32,7 @@ internal class PlaybackProgressTicker(
     fun start() {
         job?.cancel()
         job = scope.launch {
-            var widgetTick = 0
+            var snapshotTick = 0
             var checkpointTick = 0
             try {
                 while (isActive && player().isPlaying) {
@@ -53,13 +53,11 @@ internal class PlaybackProgressTicker(
                         )
                     }
 
-                    // Push progress to the widget family every 5 seconds so the
-                    // progress strip advances visibly without re-rendering every
-                    // tick. Cheap — one snapshot bind shared across all widgets.
-                    widgetTick++
-                    if (widgetTick >= WIDGET_TICKS) {
-                        widgetTick = 0
-                        publishWidgets()
+                    // Refresh optional presence progress every 5 seconds without binding a UI client.
+                    snapshotTick++
+                    if (snapshotTick >= SNAPSHOT_TICKS) {
+                        snapshotTick = 0
+                        publishPlaybackSnapshot()
                     }
 
                     // A process death loses at most this much position.
@@ -91,7 +89,7 @@ internal class PlaybackProgressTicker(
 
     private companion object {
         const val TICK_MS = 1000L
-        const val WIDGET_TICKS = 5
+        const val SNAPSHOT_TICKS = 5
 
         /** Ticks between checkpoints while playing. */
         const val CHECKPOINT_TICKS = 15
