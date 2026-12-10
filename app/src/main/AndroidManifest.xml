@@ -46,22 +46,6 @@
         android:supportsRtl="true"
         android:requestLegacyExternalStorage="true"
         android:enableOnBackInvokedCallback="true">
-        <!--
-            singleTask so a link or a video file handed to Koda is delivered to
-            the running instance through onNewIntent, instead of stacking a
-            second MainActivity on top of the live players.
-
-            singleTop was not enough, and picture-in-picture is why: PiP moves
-            the activity into a task of its own, so an "open with" arriving from
-            a file manager - which launches into a new task - matched nothing
-            and started a second MainActivity. Two instances meant two
-            VideoPlayerViewModels and two ExoPlayers: the PiP window carried on
-            playing while the new copy opened the file and lost the audio focus
-            fight, which is the "it opens but does not play" case. singleTask
-            routes that launch to the existing instance and expands it out of
-            PiP. Koda is a single-activity app, so being the root of its task
-            costs nothing.
-        -->
         <service
             android:name=".service.MusicService"
             android:foregroundServiceType="mediaPlayback"
@@ -145,7 +129,6 @@
                 android:resource="@xml/share_paths" />
         </provider>
 
-service>
 
     </application>
 
