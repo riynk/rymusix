@@ -34,7 +34,7 @@ npm test
 
 ## Batas integrasi musik
 
-Pencarian memakai antarmuka internal YouTube melalui library komunitas, bukan API YouTube Music resmi. Bentuk respons dan akses upstream dapat berubah. Audio tidak diunduh, tidak diproksi, tidak diekstrak, dan tidak disembunyikan dari pemutar YouTube.
+Pencarian lagu, album, artis, dan playlist memakai antarmuka internal YouTube melalui library komunitas, bukan API YouTube Music resmi. Bentuk respons dan akses upstream dapat berubah. Album, artis, dan playlist ditampilkan sebagai hasil katalog dan tautan detailnya dibuka di YouTube Music; halaman detail penuh belum tersedia di RYMUSIX. Audio tidak diunduh, tidak diproksi, tidak diekstrak, dan tidak disembunyikan dari pemutar YouTube. Karena itu pemutaran RYMUSIX saat ini bukan mesin audio mandiri seperti Koda.
 
 Login Google, penautan sesi YouTube Music, dan sinkronisasi perpustakaan privat belum diimplementasikan. Login Google sendiri tidak otomatis memberi izin untuk memutar musik atau membaca seluruh data privat YouTube Music.
 
@@ -45,3 +45,6 @@ Gunakan hosting yang mendukung Node.js 22. GitHub Pages saja tidak cukup karena 
 ## Android
 
 Web sudah responsif dan PWA-ready, tetapi belum merupakan APK native. Untuk aplikasi Android yang matang, tahap berikutnya memerlukan wrapper Android dan pengujian native untuk media session, notifikasi, audio focus, serta playback latar belakang. Ukuran APK sekitar 20 MB belum dapat dijanjikan sebelum build nyata diukur.
+
+
+Audit fitur terperinci ada di [FEATURE-AUDIT.md](./FEATURE-AUDIT.md).
