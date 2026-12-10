@@ -32,7 +32,15 @@ const player = new YouTubeEmbedPlayer("youtube-player", {
     $("#dock-toggle").textContent = state.playing ? "Ⅱ" : "▶";
     $("#playing-mark").classList.toggle("is-playing", state.playing);
     if (code === 0) playNext();
-    if (code === 1) playerStatus.textContent = "Sedang diputar melalui YouTube.";
+    if (code === 1) {
+      playerStatus.textContent = "Sedang diputar melalui YouTube.";
+      if (state.current) {
+        state.history = [state.current, ...state.history.filter((item) => item.id !== state.current.id)].slice(0, 60);
+        saveAll();
+        renderHome();
+        renderLibrary();
+      }
+    }
     if (code === 2) playerStatus.textContent = "Pemutaran dijeda.";
   },
   onError: (error) => {
@@ -320,7 +328,6 @@ async function playTrack(track) {
   const safeTrack = sanitizeTrack(track);
   if (!safeTrack) { announce("Data lagu tidak valid."); return; }
   state.current = safeTrack;
-  state.history = [safeTrack, ...state.history.filter((item) => item.id !== safeTrack.id)].slice(0, 60);
   $("#player-placeholder").hidden = true;
   $("#playback-dock").hidden = false;
   $("#current-title").textContent = safeTrack.title;
@@ -329,9 +336,6 @@ async function playTrack(track) {
   $("#dock-artist").textContent = safeTrack.artist || "";
   $("#dock-artwork").src = artwork(safeTrack);
   $("#dock-artwork").hidden = false;
-  saveAll();
-  renderHome();
-  renderLibrary();
   playerStatus.textContent = "Menghubungkan pemutar YouTube…";
   try {
     await player.load(safeTrack.id);
