@@ -1,7 +1,6 @@
 package com.ivor.ivormusic.presence
 
 import com.ivor.ivormusic.data.googleImageAtSize
-import com.ivor.ivormusic.widget.PlayerWidgetSnapshot
 import java.net.URLEncoder
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -115,13 +114,13 @@ object DiscordPresence {
         value.length == 11 && value.all { it in 'A'..'Z' || it in 'a'..'z' || it in '0'..'9' || it == '-' || it == '_' }
 
     /** Where the playing song can be opened by someone else, or null for a device file. */
-    internal fun songUrl(snapshot: PlayerWidgetSnapshot): String? {
+    internal fun songUrl(snapshot: PlaybackSnapshot): String? {
         val mediaId = snapshot.mediaId?.trim().orEmpty()
         return if (isYouTubeId(mediaId)) "https://music.youtube.com/watch?v=$mediaId" else null
     }
 
     /** Everything the card renders that is not a position tick. */
-    fun signature(snapshot: PlayerWidgetSnapshot): String {
+    fun signature(snapshot: PlaybackSnapshot): String {
         return buildString {
             append(snapshot.mediaId.orEmpty()).append('|')
             append(snapshot.title.orEmpty()).append('|')
@@ -137,7 +136,7 @@ object DiscordPresence {
      * Wall-clock time the progress bar runs out, or 0 when the card has no
      * bar (paused, or a duration that is not known yet).
      */
-    fun endTimeMs(snapshot: PlayerWidgetSnapshot, nowMs: Long): Long {
+    fun endTimeMs(snapshot: PlaybackSnapshot, nowMs: Long): Long {
         val duration = snapshot.durationMs
         if (!snapshot.isPlaying || duration <= 0L) return 0L
         // A position past the end (a stale tick on the last tick before the
@@ -153,7 +152,7 @@ object DiscordPresence {
      * counts the bar on its own clock: a presence pushed once stays correct for
      * the rest of the track. A paused card carries none, so it shows no bar.
      */
-    fun buildActivity(snapshot: PlayerWidgetSnapshot, nowMs: Long): JsonObject {
+    fun buildActivity(snapshot: PlaybackSnapshot, nowMs: Long): JsonObject {
         val title = requireNotNull(text(snapshot.title)) { "no track title" }
         val artist = text(snapshot.artist)
         val album = text(snapshot.album)
