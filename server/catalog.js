@@ -97,7 +97,6 @@ function normalizeSong(item) {
 
   return {
     id,
-    kind: "song",
     title,
     artist: readArtists(item),
     album: toPlainText(item?.album?.name ?? item?.album),
