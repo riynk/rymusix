@@ -48,9 +48,6 @@ import com.ivor.ivormusic.data.SongRepository
 import com.ivor.ivormusic.data.StatsRepository
 import com.ivor.ivormusic.data.ThemePreferences
 import com.ivor.ivormusic.data.YouTubeRepository
-import com.ivor.ivormusic.widget.PlayerWidgetStore
-import com.ivor.ivormusic.widget.PlayerWidgets
-import com.ivor.ivormusic.widget.toWidgetSnapshot
 import com.ivor.ivormusic.presence.DiscordPresenceManager
 import com.ivor.ivormusic.presence.toPlaybackSnapshot
 import kotlinx.coroutines.CancellationException
@@ -185,7 +182,7 @@ class MusicService : MediaLibraryService() {
             scope = serviceScope,
             player = { player },
             liveUpdate = { musicProgressLiveUpdate },
-            publishWidgets = ::publishWidgetState,
+            publishPlaybackSnapshot = ::publishPlaybackSnapshot,
             checkpoint = { sessionCheckpoints.checkpoint() },
         )
     }
@@ -583,11 +580,6 @@ class MusicService : MediaLibraryService() {
     override fun onDestroy() {
         KLog.i(TAG, "MusicService Destroying...")
         com.ivor.ivormusic.cloud.CloudLive.detach(livePlayback)
-        // The widgets keep the track but must not keep claiming it is playing:
-        // they render from a stored snapshot with no session of their own, so
-        // nothing else would ever correct a playing flag left behind here.
-        runCatching { PlayerWidgetStore.markStopped(this) }
-        runCatching { PlayerWidgets.pushAll(this) }
         runCatching { DiscordPresenceManager.onServiceStopped() }
         fadeVolumeJob?.cancel()
         progressTicker.stop()
@@ -1257,13 +1249,12 @@ class MusicService : MediaLibraryService() {
         }
 
         /**
-         * Everything the home screen widgets know, written from here.
+         * Publish the active player's state from its authoritative callback.
          *
          * This callback is the only writer that never has to guess: it runs on
          * the player's own thread, inside the batch that reports what changed,
          * so the state it reads is exactly the state that caused the redraw.
-         * The widgets then render straight out of the store with no session
-         * bind of their own - see widget/PlayerWidgetCommon.kt.
+         * External integrations receive a small immutable snapshot; no UI client is bound.
          *
          * It replaced three scattered pushAll calls whose coverage was the bug:
          * onIsPlayingChanged only fired on the *pause* edge, so starting
@@ -1286,7 +1277,7 @@ class MusicService : MediaLibraryService() {
                     Player.EVENT_REPEAT_MODE_CHANGED,
                 )
             ) {
-                publishWidgetState()
+                publishPlaybackSnapshot()
             }
             // Koda Cloud's presence: what plays, where in it, and how much is left.
             if (events.containsAny(
@@ -2045,21 +2036,15 @@ class MusicService : MediaLibraryService() {
         // reached the listener either: a swap made by a pause arrives with the
         // incoming player already paused.
         sessionCheckpoints.checkpoint()
-        publishWidgetState()
+        publishPlaybackSnapshot()
     }
 
     
     /**
-     * Snapshot the active player for the home screen widgets. Main thread only
-     * - every caller is already a player callback or the progress loop, both of
-     * which run there.
+     * Publish the current playback state to optional integrations, independent
+     * of the app and launcher UI.
      */
-    private fun publishWidgetState() {
-        val snapshot = player.toWidgetSnapshot()
-        runCatching { PlayerWidgets.publish(this, snapshot) }
-            .onFailure { KLog.w(TAG, "Widget publish failed: ${it.message}") }
-        // Discord Rich Presence reads the same snapshot; it never touches playback.
-        runCatching { DiscordPresenceManager.onSnapshot(snapshot) }
+    private fun publishPlaybackSnapshot() {
+        runCatching { DiscordPresenceManager.onSnapshot(player.toPlaybackSnapshot()) }
     }
-
 }
