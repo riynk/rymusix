@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 
 /**
  * The once-a-second loop that runs while music plays: the Android 16 Live
- * Update, the widgets' progress strip and the periodic session save.
+ * Update, optional presence progress and the periodic session save.
  *
  * Single-flight: only one loop ever runs. The service used to launch a fresh
  * one on every STATE_READY, which fires several times per song as resolution
