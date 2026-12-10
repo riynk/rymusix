@@ -15,6 +15,7 @@ const CACHE_TTL = 30_000;
 const MAX_CACHE = 300;
 const MAX_QUERY = 100;
 const RATE_LIMIT = 24;
+const SEARCH_TYPES = new Set(["song", "album", "artist", "playlist"]);
 
 function json(res, status, body, method = "GET") {
   const data = JSON.stringify(body);
@@ -91,6 +92,7 @@ export function createAppServer({ searchCatalog = searchMusicCatalog, now = Date
       json(res, 200, {
         status: "ok", app: "RYMUSIX", catalog: "YouTube Music",
         catalogIntegration: "unofficial InnerTube client",
+        supportedSearchTypes: [...SEARCH_TYPES],
         playback: "YouTube embedded player", accountLinking: false,
       }, req.method);
       return;
@@ -101,8 +103,8 @@ export function createAppServer({ searchCatalog = searchMusicCatalog, now = Date
       if (!query || query.length > MAX_QUERY) {
         json(res, 400, { error: `Masukkan kata pencarian (maksimal ${MAX_QUERY} karakter).` }, req.method); return;
       }
-      if (type !== "song") {
-        json(res, 400, { error: "Jenis pencarian yang tersedia saat ini adalah lagu." }, req.method); return;
+      if (!SEARCH_TYPES.has(type)) {
+        json(res, 400, { error: "Pilih jenis pencarian lagu, album, artis, atau playlist." }, req.method); return;
       }
       const nowAt = now();
       const key = clientKey(req);
@@ -117,17 +119,17 @@ export function createAppServer({ searchCatalog = searchMusicCatalog, now = Date
         res.setHeader("Retry-After", "60");
         json(res, 429, { error: "Terlalu banyak pencarian. Coba lagi sebentar." }, req.method); return;
       }
-      const cacheKey = query.toLocaleLowerCase("id-ID");
+      const cacheKey = `${type}:${query.toLocaleLowerCase("id-ID")}`;
       const cached = cache.get(cacheKey);
       if (cached && nowAt - cached.createdAt < CACHE_TTL) {
-        json(res, 200, { query, tracks: cached.tracks, cached: true }, req.method); return;
+        json(res, 200, { query, type, results: cached.results, cached: true }, req.method); return;
       }
       try {
-        const tracks = await searchCatalog(query);
-        const safeTracks = Array.isArray(tracks) ? tracks.slice(0, 25) : [];
-        cache.set(cacheKey, { createdAt: now(), tracks: safeTracks });
+        const results = await searchCatalog(query, type);
+        const safeResults = Array.isArray(results) ? results.slice(0, 25) : [];
+        cache.set(cacheKey, { createdAt: now(), results: safeResults });
         while (cache.size > MAX_CACHE) cache.delete(cache.keys().next().value);
-        json(res, 200, { query, tracks: safeTracks, cached: false }, req.method);
+        json(res, 200, { query, type, results: safeResults, cached: false }, req.method);
       } catch (error) {
         console.error("RYMUSIX catalogue search failed:", error?.message || error);
         json(res, 502, { error: "Katalog YouTube Music sedang tidak merespons. Coba lagi sebentar." }, req.method);
