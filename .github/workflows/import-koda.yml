@@ -43,7 +43,7 @@ jobs:
           SRC="$(find /tmp/koda-unpacked -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           rsync -a --delete \
             --exclude='.git/' \
-            --exclude='.github/workflows/import-koda.yml' \
+            --exclude='.github/workflows/' \
             "$SRC/" ./
 
       - name: Commit imported source as riynk
