@@ -1,13 +1,23 @@
 const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 const INVALID_OBJECT_TEXT = "[object Object]";
+const SHELVES = {
+  song: "songs",
+  album: "albums",
+  artist: "artists",
+  playlist: "playlists",
+};
 
 export function toPlainText(value) {
   if (typeof value === "string") return value.trim();
   if (typeof value === "number" && Number.isFinite(value)) return String(value);
   if (value == null) return "";
+  if (Array.isArray(value)) return value.map(toPlainText).filter(Boolean).join(" ");
 
   if (typeof value === "object") {
     if (typeof value.text === "string") return value.text.trim();
+    if (Array.isArray(value.runs)) {
+      return value.runs.map((run) => toPlainText(run?.text)).filter(Boolean).join("");
+    }
     try {
       const rendered = String(value).trim();
       return rendered && rendered !== INVALID_OBJECT_TEXT ? rendered : "";
@@ -40,8 +50,10 @@ function readArtists(item) {
 }
 
 function readArtwork(item) {
-  const source = item?.thumbnails ?? item?.thumbnail?.contents ?? item?.thumbnail;
-  const candidates = Array.isArray(source) ? source : [];
+  const source = item?.thumbnails
+    ?? item?.thumbnail?.contents
+    ?? item?.thumbnail;
+  const candidates = Array.isArray(source) ? source : source?.url ? [source] : [];
   const valid = candidates
     .map((entry) => ({
       url: toPlainText(entry?.url),
@@ -64,38 +76,88 @@ function readDuration(item) {
   };
 }
 
-export function normalizeMusicSearch(search, limit = 25) {
-  const items = readItems(search?.songs);
+function readEntityId(item) {
+  return toPlainText(
+    item?.browse_id
+    ?? item?.browseId
+    ?? item?.playlist_id
+    ?? item?.playlistId
+    ?? item?.id
+    ?? item?.endpoint?.payload?.browseId
+    ?? item?.endpoint?.payload?.playlistId,
+  );
+}
+
+function normalizeSong(item) {
+  const id = toPlainText(
+    item?.id ?? item?.video_id ?? item?.endpoint?.payload?.videoId,
+  );
+  const title = toPlainText(item?.title ?? item?.name);
+  if (!VIDEO_ID_PATTERN.test(id) || !title || (item?.item_type && item.item_type !== "song")) return null;
+
+  return {
+    id,
+    kind: "song",
+    title,
+    artist: readArtists(item),
+    album: toPlainText(item?.album?.name ?? item?.album),
+    artworkUrl: readArtwork(item),
+    ...readDuration(item),
+    source: "YouTube Music",
+  };
+}
+
+function normalizeEntity(item, kind) {
+  const id = readEntityId(item);
+  const title = toPlainText(item?.title ?? item?.name);
+  if (!id || !title) return null;
+
+  const subtitle = toPlainText(
+    item?.subtitle
+    ?? item?.description
+    ?? item?.artists?.map?.((artist) => artist?.name).filter(Boolean).join(", ")
+    ?? item?.author?.name,
+  );
+  const playlistId = toPlainText(item?.playlist_id ?? item?.playlistId);
+  const linkId = kind === "playlist" ? (playlistId || id.replace(/^VL/, "")) : id;
+  const url = kind === "playlist"
+    ? `https://music.youtube.com/playlist?list=${encodeURIComponent(linkId)}`
+    : `https://music.youtube.com/browse/${encodeURIComponent(id)}`;
+
+  return {
+    id,
+    kind,
+    title,
+    subtitle,
+    artworkUrl: readArtwork(item),
+    url,
+    source: "YouTube Music",
+  };
+}
+
+/**
+ * Normalize public YouTube Music search results.
+ * The numeric second argument remains supported for existing song-only callers.
+ */
+export function normalizeMusicSearch(search, type = "song", limit = 25) {
+  if (typeof type === "number") {
+    limit = type;
+    type = "song";
+  }
+  if (!Object.hasOwn(SHELVES, type)) return [];
+
+  const items = readItems(search?.[SHELVES[type]]);
   const seen = new Set();
-  const tracks = [];
+  const results = [];
 
   for (const item of items) {
-    const id = toPlainText(
-      item?.id ?? item?.video_id ?? item?.endpoint?.payload?.videoId,
-    );
-    const title = toPlainText(item?.title ?? item?.name);
-
-    if (!VIDEO_ID_PATTERN.test(id) || !title || seen.has(id)) continue;
-    if (item?.item_type && item.item_type !== "song") continue;
-
-    seen.add(id);
-    const album = toPlainText(item?.album?.name ?? item?.album);
-    const duration = readDuration(item);
-
-    tracks.push({
-      id,
-      title,
-      artist: readArtists(item),
-      album,
-      artworkUrl: readArtwork(item),
-      ...duration,
-      source: "YouTube Music",
-    });
-
-    if (tracks.length >= limit) break;
+    const result = type === "song" ? normalizeSong(item) : normalizeEntity(item, type);
+    if (!result || seen.has(result.id)) continue;
+    seen.add(result.id);
+    results.push(result);
+    if (results.length >= limit) break;
   }
-
-  return tracks;
+  return results;
 }
 
 let clientPromise;
@@ -113,11 +175,14 @@ async function getMusicClient() {
 }
 
 /**
- * Search public YouTube Music catalogue through youtubei.js.
- * This uses YouTube's undocumented InnerTube interface; it is not an official API.
+ * Search the public YouTube Music catalogue through youtubei.js.
+ * InnerTube is undocumented and unofficial; upstream behaviour can change.
  */
-export async function searchMusicCatalog(query) {
+export async function searchMusicCatalog(query, type = "song") {
+  if (!Object.hasOwn(SHELVES, type)) {
+    throw new Error("Jenis pencarian tidak didukung.");
+  }
   const client = await getMusicClient();
-  const result = await client.music.search(query, { type: "song" });
-  return normalizeMusicSearch(result);
+  const result = await client.music.search(query, { type });
+  return normalizeMusicSearch(result, type);
 }
