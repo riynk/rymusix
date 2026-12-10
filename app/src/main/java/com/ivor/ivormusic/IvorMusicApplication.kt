@@ -1,0 +1,76 @@
+package com.ivor.ivormusic
+
+import android.app.Application
+import coil.ImageLoader
+import coil.ImageLoaderFactory
+import com.ivor.ivormusic.data.CrashReporter
+import com.ivor.ivormusic.data.LocalVideoThumbnail
+import com.ivor.ivormusic.data.LocalVideoThumbnailFetcher
+
+class IvorMusicApplication : Application(), ImageLoaderFactory {
+
+    override fun onCreate() {
+        super.onCreate()
+        // Installed before anything else can crash, so the bug reporter has a
+        // file to offer on the next launch. It wraps - never replaces - the
+        // platform handler.
+        CrashReporter.install(this)
+        // Reconcile the persisted periodic job with the user's current opt-in.
+        // The setting handler does the same immediately when the value changes.
+        com.ivor.ivormusic.work.UploadCheckWorker.sync(this)
+        com.ivor.ivormusic.work.ScheduledBackupWorker.sync(this)
+        // Discord Rich Presence (no-ops until the user turns it on in Settings
+        // AND the Discord app is installed and signed in).
+        // Observes playback state only; it can never affect audio delivery,
+        // and every failure stays contained so a missing Discord install
+        // cannot reach startup.
+        com.ivor.ivormusic.presence.DiscordPresenceManager.start(this)
+        // Keep offline: albums and playlists whose songs this device keeps
+        // downloaded, songs added later included, marked here or (with Koda
+        // Cloud) on another device. Before Koda Cloud, which hands it marks.
+        com.ivor.ivormusic.data.OfflineKeeper.start(this)
+        // Koda Cloud: nothing happens until the active profile has an account,
+        // and a build without the native client says so in Settings instead.
+        com.ivor.ivormusic.cloud.KodaCloud.start(this)
+        // Its live connection (other devices on now, remote control, Play
+        // here) runs while Koda is on screen or playing.
+        com.ivor.ivormusic.cloud.CloudLive.start(this)
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            /** Activities between onStart and onStop: above zero, Koda is on screen. */
+            private var visible = 0
+
+            override fun onActivityStarted(activity: android.app.Activity) {
+                com.ivor.ivormusic.cloud.KodaCloud.becameActive()
+                if (visible++ == 0) com.ivor.ivormusic.cloud.CloudLive.foregroundChanged(true)
+            }
+            override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) {}
+            override fun onActivityResumed(activity: android.app.Activity) {}
+            override fun onActivityPaused(activity: android.app.Activity) {}
+            override fun onActivityStopped(activity: android.app.Activity) {
+                visible = (visible - 1).coerceAtLeast(0)
+                if (visible == 0) com.ivor.ivormusic.cloud.CloudLive.foregroundChanged(false)
+            }
+            override fun onActivitySaveInstanceState(activity: android.app.Activity, outState: android.os.Bundle) {}
+            override fun onActivityDestroyed(activity: android.app.Activity) {}
+        })
+    }
+
+    /**
+     * The one Coil loader for the whole process. AsyncImage and every direct
+     * ImageRequest (artwork color extraction, notification artwork, downloads)
+     * resolve to this instance through Context.imageLoader, so they share one
+     * memory cache, one disk cache and one connection pool instead of each
+     * call site building its own loader.
+     *
+     * The only component added is the device-video frame fetcher, which is
+     * keyed on its own [LocalVideoThumbnail] model and so cannot affect any
+     * other image: every existing request still resolves exactly as it did.
+     */
+    override fun newImageLoader(): ImageLoader =
+        ImageLoader.Builder(this)
+            .components {
+                add(LocalVideoThumbnailFetcher.Factory(this@IvorMusicApplication))
+                add(LocalVideoThumbnailFetcher.ThumbnailKeyer())
+            }
+            .build()
+}
