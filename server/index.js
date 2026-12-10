@@ -13,8 +13,12 @@ const requestBuckets = new Map();
 const CACHE_TTL_MS = 45_000;
 const SEARCH_WINDOW_MS = 60_000;
 const SEARCH_LIMIT_PER_WINDOW = 30;
+const MAX_CACHE_ENTRIES = 500;
 
 app.disable("x-powered-by");
+// Render terminates TLS in one trusted reverse-proxy hop. Keep this opt-in
+// so a direct deployment does not trust arbitrary forwarded headers.
+app.set("trust proxy", process.env.TRUST_PROXY === "1" ? 1 : false);
 
 let musicClientPromise;
 
@@ -93,6 +97,13 @@ app.get("/api/search", searchRateLimit, async (req, res) => {
     const response = await client.music.search(query);
     const tracks = normalizeMusicSearch(response, 30);
     searchCache.set(cacheKey, { tracks, createdAt: Date.now() });
+
+    while (searchCache.size > MAX_CACHE_ENTRIES) {
+      const oldestKey = searchCache.keys().next().value;
+      if (oldestKey === undefined) break;
+      searchCache.delete(oldestKey);
+    }
+
     return res.json({ query, tracks, cached: false });
   } catch (error) {
     console.error("RYMUSIX search failed:", error?.message || error);
