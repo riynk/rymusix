@@ -269,7 +269,7 @@ function toggleLike(track) {
   saveAll();
   renderLibrary();
   renderHome();
-  if (state.page === "explore") renderResults(state.searchResults || []);
+  if (state.page === "explore") renderResults(state.searchResults || [], state.searchType);
   announce(isLiked(track) ? "Lagu disukai." : "Lagu dihapus dari daftar disukai.");
 }
 function addTrackToPlaylist(track) {
@@ -353,31 +353,83 @@ function playNext() {
     $("#dock-toggle").textContent = "▶";
   }
 }
-function renderResults(tracks) {
-  state.searchResults = tracks;
-  $("#result-count").textContent = tracks.length ? `${tracks.length} lagu` : "";
-  renderList($("#search-results"), tracks, "Tidak ada hasil. Coba kata pencarian lain.");
+function renderResults(items, type = state.searchType) {
+  state.searchResults = items;
+  const labels = { song: "lagu", album: "album", artist: "artis", playlist: "playlist" };
+  $("#result-count").textContent = items.length ? items.length + " " + (labels[type] || "hasil") : "";
+  const host = $("#search-results");
+  if (type === "song") {
+    renderList(host, items, "Tidak ada hasil. Coba kata pencarian lain.");
+    return;
+  }
+  host.replaceChildren();
+  host.classList.toggle("empty-message", items.length === 0);
+  if (!items.length) {
+    host.textContent = "Tidak ada hasil. Coba kata pencarian lain.";
+    return;
+  }
+  for (const item of items) {
+    const row = document.createElement("article");
+    row.className = "track-row catalog-entity";
+    const img = document.createElement("img");
+    img.className = "track-artwork";
+    img.alt = "";
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    if (item.artworkUrl) img.src = item.artworkUrl;
+    img.onerror = () => { img.removeAttribute("src"); img.classList.add("artwork-fallback"); };
+    const copy = document.createElement("div");
+    copy.className = "track-main";
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    const subtitle = document.createElement("span");
+    subtitle.textContent = item.subtitle || labels[type];
+    copy.append(title, subtitle);
+    const link = document.createElement("a");
+    link.className = "text-button catalog-open";
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Buka ↗";
+    link.setAttribute("aria-label", "Buka " + item.title + " di YouTube Music");
+    row.append(img, copy, link);
+    host.append(row);
+  }
 }
-async function searchMusic(query) {
+async function searchMusic(query, type = state.searchType) {
   const clean = query.trim().slice(0, 100);
   if (!clean) return;
   const token = ++state.searchToken;
+  state.searchType = type;
+  state.lastQuery = clean;
+  document.querySelectorAll("[data-search-type]").forEach((button) => {
+    const active = button.dataset.searchType === type;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
   setPage("explore");
-  $("#search-heading").textContent = `Hasil untuk “${clean}”`;
-  $("#search-message").textContent = "Mencari di katalog YouTube Music…";
+  $("#search-heading").textContent = "Hasil untuk “" + clean + "”";
+  const typeLabels = { song: "lagu", album: "album", artist: "artis", playlist: "playlist" };
+  $("#search-message").textContent = "Mencari " + (typeLabels[type] || "musik") + " di YouTube Music…";
   $("#search-results").replaceChildren();
   try {
-    const response = await fetch(`/api/search?q=${encodeURIComponent(clean)}&type=song`, { headers: { Accept: "application/json" } });
+    const response = await fetch("/api/search?q=" + encodeURIComponent(clean) + "&type=" + encodeURIComponent(type), {
+      headers: { Accept: "application/json" },
+    });
     const body = await response.json();
     if (!response.ok) throw new Error(body.error || "Pencarian tidak berhasil.");
     if (token !== state.searchToken) return;
-    const tracks = body.tracks.map(sanitizeTrack).filter(Boolean);
-    $("#search-message").textContent = body.cached ? "Hasil katalog (cache singkat)." : "Hasil dari katalog YouTube Music.";
-    renderResults(tracks);
+    const results = type === "song"
+      ? (Array.isArray(body.results) ? body.results : []).map(sanitizeTrack).filter(Boolean)
+      : (Array.isArray(body.results) ? body.results : []);
+    $("#search-message").textContent = body.cached
+      ? "Hasil katalog (cache singkat)."
+      : "Hasil dari katalog YouTube Music.";
+    renderResults(results, type);
   } catch (error) {
     if (token !== state.searchToken) return;
     $("#search-message").textContent = error instanceof Error ? error.message : "Katalog belum dapat dijangkau.";
-    renderResults([]);
+    renderResults([], type);
   }
 }
 function openPlaylistDialog() {
@@ -459,13 +511,31 @@ function updateProgress() {
 function bindEvents() {
   $("#search-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    searchMusic($("#search-input").value);
+    searchMusic($("#search-input").value, state.searchType);
+  });
+  document.querySelectorAll("[data-search-type]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const type = button.dataset.searchType;
+      if (state.lastQuery) searchMusic(state.lastQuery, type);
+      else {
+        state.searchType = type;
+        document.querySelectorAll("[data-search-type]").forEach((entry) => {
+          const active = entry.dataset.searchType === type;
+          entry.classList.toggle("active", active);
+          entry.setAttribute("aria-pressed", String(active));
+        });
+        $("#search-message").textContent = "Masukkan kata pencarian untuk melihat hasil.";
+      }
+    });
   });
   document.addEventListener("click", (event) => {
     const pageButton = event.target.closest("[data-page]");
     if (pageButton) setPage(pageButton.dataset.page);
     const mood = event.target.closest("[data-search]");
-    if (mood) { $("#search-input").value = mood.dataset.search; searchMusic(mood.dataset.search); }
+    if (mood) {
+      $("#search-input").value = mood.dataset.search;
+      searchMusic(mood.dataset.search, "song");
+    }
   });
   document.querySelectorAll("[data-library-tab]").forEach((button) => button.addEventListener("click", () => {
     state.libraryTab = button.dataset.libraryTab;
