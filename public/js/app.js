@@ -19,6 +19,8 @@ const state = {
   current: null,
   playing: false,
   searchToken: 0,
+  searchType: "song",
+  lastQuery: "",
   settingsDraft: [],
   settingsCount: 4,
   playlistOpen: null,
@@ -156,7 +158,7 @@ function renderLibrary() {
   document.querySelectorAll("[data-library-tab]").forEach((button) => button.classList.toggle("active", button.dataset.libraryTab === state.libraryTab));
 }
 function renderQueue() {
-  renderList($("#queue-list"), state.queue, "Antrean masih kosong.");
+  renderList($("#queue-list"), state.queue, "Antrean masih kosong.", { queue: true });
   renderNext();
 }
 function renderNext() {
@@ -235,6 +237,19 @@ function addToQueue(track) {
   renderNext();
   if (state.page === "queue") renderQueue();
   announce("Lagu ditambahkan ke antrean.");
+}
+function removeQueueItem(trackId) {
+  state.queue = state.queue.filter((item) => item.id !== trackId);
+  saveAll();
+  renderQueue();
+  announce("Lagu dihapus dari antrean.");
+}
+function moveQueueItem(index, direction) {
+  const target = index + direction;
+  if (target < 0 || target >= state.queue.length) return;
+  [state.queue[index], state.queue[target]] = [state.queue[target], state.queue[index]];
+  saveAll();
+  renderQueue();
 }
 function toggleLike(track) {
   state.liked = isLiked(track) ? state.liked.filter((item) => item.id !== track.id) : [track, ...state.liked].slice(0, 200);
