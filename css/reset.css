@@ -1,8 +1,0 @@
-/* Minimal browser reset. Keep this file limited to normalization. */
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body, h1, h2, h3, p, figure { margin: 0; }
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
-img, svg, video { display: block; max-width: 100%; }
-a { color: inherit; }

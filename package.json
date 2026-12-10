@@ -1,0 +1,18 @@
+{
+  "name": "rymusix",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "RYMUSIX — an original music-first web player.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "youtubei.js": "^17.0.1"
+  }
+}

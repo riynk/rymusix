@@ -1,37 +1,54 @@
 # RYMUSIX
 
-RYMUSIX is an original music-first web app foundation built with plain HTML, CSS, and JavaScript.
+RYMUSIX is an original music-first web app. Search for music, choose a result, and play it inside the RYMUSIX page instead of sending the listener to a separate YouTube Music tab.
 
-## Current interface
+## What is implemented
 
-- A simple four-destination layout: Home, Explore, Library, and Playlists.
-- Desktop sidebar navigation and mobile bottom navigation.
-- System-aware light and dark themes.
-- Search field available at the top of the app.
-- Mood and quick-search shortcuts.
-- Separate Library and Playlists views with honest empty states.
+- Plain HTML, CSS, and JavaScript in the browser.
+- A small Node.js server for the music catalogue.
+- In-page YouTube Music catalogue search powered by the community-maintained `youtubei.js` library.
+- Playback through the visible YouTube embedded player and its official IFrame Player API.
+- A RYMUSIX playback dock with play/pause, replay, next-in-queue, seek, and volume controls.
+- Queue, liked songs, listening history, and user-created playlists stored in the current browser.
+- System light/dark appearance.
+- Four or five configurable navigation destinations. Home is pinned first; the remaining destinations can be reordered.
 
-## Temporary music source: YouTube Music
+## Important account distinction
 
-Searches are handed off to YouTube Music in a new browser tab. YouTube Music currently handles the music catalog, account access, playback, ads, recommendations, and listening history.
+The Google sign-in helper from the previous prototype was only an unconfigured Firebase sample and was not connected to the interface. It has been removed rather than shown as a fake login.
 
-This is **not** native in-app playback, an official YouTube Music API integration, or playlist synchronization. RYMUSIX does not currently control a YouTube Music session or read a user's YouTube Music account. The provider adapter remains isolated in js/music-source.js so the source can be changed later.
+This first integrated playback foundation does **not** yet connect to a listener's private YouTube Music account. Local likes, history, and playlists are stored in this browser and are not synchronized with YouTube Music. A Google login to RYMUSIX and a linked YouTube Music account are separate capabilities; neither is claimed as implemented here.
 
-## Project principles
+## How playback works
 
-- The app should open directly into music, not a promotional landing page.
-- Primary interactions should stay familiar and easy to find.
-- Editorial character belongs in typography and restrained visual details; it must not make the layout complicated.
-- Keep the visual identity original to RYMUSIX.
-- Do not present mock playback, fake listening history, or unsynced playlists as real functionality.
-- Implement and verify features incrementally.
+Search requests are sent to the RYMUSIX server and normalized into track results. When a track is selected, its YouTube video ID is loaded into the embedded YouTube player on the same page. The YouTube player remains visible and retains YouTube's own controls, branding, ads, and playback restrictions. RYMUSIX does not download or proxy the audio.
 
-## Current limitations
+The embedded player must remain visible and meet YouTube's minimum viewport requirements. The app does not hide the player to create an audio-only stream.
 
-- Search handoff to YouTube Music works from the search field and mood shortcuts.
-- Native playback and a mini-player are not implemented.
-- Listening history, liked songs, library sync, and playlist creation/sync are not implemented.
-- Navigation is currently four fixed destinations. User-configurable four/five-item navigation and reordering remain future work.
-- Google sign-in is not shown in the current interface. The previous Firebase client files remain in the repository but are not connected to this UI; an actual Firebase project and provider configuration would be required before enabling account features.
+The catalogue adapter uses YouTube Music's internal web interface through `youtubei.js`; this is not an official YouTube Music API and can change without notice. The official embedded player handles playback.
 
-No native streaming or device-level playback testing is claimed.
+## Run locally
+
+Requirements: Node.js 22 or newer.
+
+1. Install dependencies with `npm install`.
+2. Start the app with `npm start`.
+3. Open `http://localhost:3000`.
+
+Run the project checks with `npm test`.
+
+## Deployment
+
+This app now requires a Node.js server. GitHub Pages only hosted the previous static prototype, so that deployment workflow has been removed; a Pages-only deployment cannot run the search API.
+
+A Render blueprint is included in `render.yaml`. Connect this repository to Render and deploy the web service. The service serves both the browser app and the same-origin search endpoint.
+
+## Current boundaries
+
+- YouTube Music account linking, Google sign-in for RYMUSIX, and private library synchronization are not yet implemented.
+- Local data is browser-local and can be cleared with browser storage.
+- Lyrics, recommendations, and cross-device synchronization are not yet implemented.
+- Search availability depends on the upstream YouTube Music internal interface.
+- Real-device playback and deployment to an external hosting account still need to be verified.
+
+RYMUSIX is an independent project and is not affiliated with YouTube or Google.

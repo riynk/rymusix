@@ -2,46 +2,40 @@
 
 ## Product direction
 
-RYMUSIX is a music app first. Users should be able to open the app, search for music, and reach familiar music destinations without passing through a large promotional hero or decorative landing page.
+RYMUSIX is a music player first. The primary path is deliberately short:
 
-## Approved visual foundations
+1. Open RYMUSIX.
+2. Search for a song, artist, or album.
+3. Select a result and listen without leaving the RYMUSIX page.
 
-- **Theme:** System. Follow the operating system's light/dark preference by default.
-- **Visual character:** Editorial, used lightly for typography and visual tone only. It must not dictate complicated layouts or oversized magazine-style sections.
-- **Navigation:** Customizable in a later implementation stage. The agreed behavior is four or five destinations, selectable and reorderable by the user, with Home mandatory and pinned first.
-- **Identity:** Original RYMUSIX branding, not a copy of Spotify, YouTube Music, or Koda.
+## Identity and appearance
 
-## Current information architecture
+- Original RYMUSIX identity; do not copy the YouTube Music, Spotify, or Koda interface.
+- System appearance: follow the device's light or dark preference.
+- Editorial character is limited to typography, spacing, and restrained visual details.
+- Keep search, play, queue, and library controls easy to recognize.
+- Desktop sidebar and mobile bottom navigation.
+- Responsive player area with a visible YouTube embed.
 
-The first app shell uses four familiar destinations:
+## Navigation
 
-1. Home
-2. Explore
-3. Library
-4. Playlists
+The available destinations are Home, Explore, Library, Playlists, and Queue. The user can display four or five, toggle the optional destination, and reorder the menu. Home is mandatory and pinned first.
 
-Now Playing and the mini-player should become available when real playback is integrated; they should not pretend to play audio before that exists.
+## Playback
 
-## Interface principles
+The browser uses the official YouTube embedded player inside the RYMUSIX page. The player remains visible and retains YouTube's own controls and restrictions. A RYMUSIX dock provides additional queue and playback controls.
 
-- Put search near the top and make it easy to reach.
-- Put real music content and artwork ahead of abstract decoration.
-- Keep controls, navigation, and empty states predictable.
-- Use concise headings, readable text, and restrained spacing.
-- Use a desktop sidebar and mobile bottom navigation.
-- Keep the light and dark palettes as complete themes.
-- Respect reduced-motion preferences and visible keyboard focus.
+The app must not hide the embedded player or pretend that it is an audio-only stream.
 
-## Temporary music source
+## Data
 
-- Initial source: **YouTube Music**, accepted as an ad-supported temporary destination.
-- Search from RYMUSIX opens YouTube Music search results in a new tab.
-- The catalog, playback, ads, recommendations, authentication, and history remain on YouTube Music.
-- This implementation does not claim an official YouTube Music API, embedded playback, account access, or playlist synchronization.
-- Keep the source behind js/music-source.js so it can be replaced later.
+Liked songs, history, queue, and personal playlists currently use browser-local storage. These are not YouTube Music account data and do not synchronize across devices.
 
-## Current implementation boundary
+## Explicitly not represented as complete
 
-Implemented: the simple four-section app shell, search handoff, mood shortcuts, and responsive navigation.
+- Google sign-in for RYMUSIX.
+- Linking a private YouTube Music account.
+- Syncing YouTube Music's private library or playlists.
+- Lyrics and recommendations.
 
-Not implemented yet: native playback, mini-player, YouTube Music account integration, listening history, library sync, playlist management, or configurable/reorderable navigation.
+These features require separate implementation and testing; a Google identity session alone is not a YouTube Music account link.
