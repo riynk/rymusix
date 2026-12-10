@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="RYMUSIX — ruang musik dengan identitas sendiri.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/rymusix-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <title>RYMUSIX — Ruang musikmu</title>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="RYMUSIX Beranda"><span class="brand-mark">R</span><span>RYMUSIX</span></a>
+      <p class="eyebrow side-label">RUANG MUSIK</p>
+      <nav id="desktop-nav" class="navigation" aria-label="Navigasi utama"></nav>
+      <div class="sidebar-note"><span class="note-mark">♪</span><div><strong>Musik, di satu tempat.</strong><span>Katalog YouTube Music</span></div></div>
+      <p class="sidebar-meta">WEB FOUNDATION <span>•</span> 0.3</p>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <a class="brand mobile-brand" href="/" aria-label="RYMUSIX Beranda"><span class="brand-mark">R</span> RYMUSIX</a>
+        <form id="search-form" class="search-form" role="search">
+          <span aria-hidden="true">⌕</span>
+          <label class="visually-hidden" for="search-input">Cari lagu atau artis</label>
+          <input id="search-input" name="q" type="search" maxlength="100" placeholder="Cari lagu, artis, atau album" autocomplete="off">
+          <kbd>ENTER</kbd>
+        </form>
+        <button id="open-settings" class="icon-button" type="button" aria-label="Atur navigasi" title="Atur navigasi">☷</button>
+      </header>
+
+      <main class="main-content">
+        <div class="page-topline"><span class="eyebrow" id="page-kicker">RYMUSIX / YOUR MUSIC SPACE</span><span class="theme-note"><i></i> Tema mengikuti sistem</span></div>
+        <section class="page-heading"><div><h1 id="page-title">Temukan ruang untuk musik.</h1><p id="page-description">Cari lagu. Pilih. Dengarkan di sini.</p></div><span id="page-index" class="heading-index">01 / 04</span></section>
+
+        <div class="workspace">
+          <div class="content-column">
+            <section class="page-view" data-view="home">
+              <div class="welcome-panel">
+                <div class="welcome-copy"><p class="eyebrow">MULAI DARI SINI</p><h2>Hari ini<br><em>terdengar seperti apa?</em></h2><p>Pilih suasana, atau langsung cari lagu yang ingin kamu dengar.</p></div>
+                <div class="welcome-symbol" aria-hidden="true"><span class="orbit one"></span><span class="orbit two"></span><span class="symbol-core">R<span>•</span></span></div>
+              </div>
+              <section class="content-section">
+                <div class="section-heading"><div><p class="eyebrow">PILIH SUASANA</p><h2>Putar sesuai mood.</h2></div></div>
+                <div class="mood-grid">
+                  <button class="mood-card quiet" data-search="chill relaxing music"><small>01</small><strong>Tenang</strong><span>Chill & mellow</span></button>
+                  <button class="mood-card energy" data-search="popular pop hits"><small>02</small><strong>Energi</strong><span>Pop & hits</span></button>
+                  <button class="mood-card focus" data-search="instrumental focus music"><small>03</small><strong>Fokus</strong><span>Instrumental</span></button>
+                  <button class="mood-card home" data-search="Indonesian music hits"><small>04</small><strong>Lokal</strong><span>Musik Indonesia</span></button>
+                </div>
+              </section>
+              <section class="content-section"><div class="section-heading"><div><p class="eyebrow">DENGARKAN LAGI</p><h2>Baru saja diputar.</h2></div><button class="text-button" data-page="library">Lihat riwayat ↗</button></div><div id="home-recent" class="track-list empty-message">Riwayat akan muncul setelah kamu memutar lagu.</div></section>
+            </section>
+
+            <section class="page-view" data-view="explore" hidden>
+              <div class="section-heading"><div><p class="eyebrow">KATALOG YOUTUBE MUSIC</p><h2 id="search-heading">Cari sesuatu yang ingin didengar.</h2></div><span id="result-count" class="result-count"></span></div>
+              <p id="search-message" class="inline-message">Hasil pencarian akan muncul di sini.</p>
+              <div id="search-results" class="track-list"></div>
+            </section>
+
+            <section class="page-view" data-view="library" hidden>
+              <div class="section-heading"><div><p class="eyebrow">TERSIMPAN DI BROWSER INI</p><h2>Perpustakaanmu.</h2></div></div>
+              <div class="segmented-control"><button data-library-tab="liked" class="active">Disukai</button><button data-library-tab="history">Riwayat</button></div>
+              <div id="library-list" class="track-list empty-message">Belum ada lagu tersimpan.</div>
+            </section>
+
+            <section class="page-view" data-view="playlists" hidden>
+              <div class="section-heading"><div><p class="eyebrow">KOLEKSI PRIBADI</p><h2>Playlist.</h2></div><button id="create-playlist" class="primary-button">＋ Buat playlist</button></div>
+              <div id="playlist-grid" class="playlist-grid"></div>
+              <div id="playlist-detail" hidden><button id="back-playlists" class="text-button">← Semua playlist</button><div class="playlist-detail-heading"><p class="eyebrow">PLAYLIST</p><h3 id="playlist-title"></h3><span id="playlist-count"></span></div><div id="playlist-tracks" class="track-list"></div></div>
+            </section>
+
+            <section class="page-view" data-view="queue" hidden>
+              <div class="section-heading"><div><p class="eyebrow">URUTAN PUTAR</p><h2>Berikutnya.</h2></div><button id="clear-queue" class="text-button">Kosongkan antrean</button></div>
+              <div id="queue-list" class="track-list empty-message">Belum ada lagu di antrean.</div>
+            </section>
+          </div>
+
+          <aside class="player-column">
+            <section class="player-card">
+              <div class="player-card-top"><div><p class="eyebrow">NOW PLAYING</p><h2>Ruang dengar.</h2></div><span class="provider-label"><i></i>YouTube</span></div>
+              <div class="player-frame"><div id="player-placeholder" class="player-placeholder"><span>♪</span><strong>Pilih lagu untuk mulai.</strong><small>Pemutar YouTube akan tampil di sini.</small></div><div id="youtube-player" aria-label="Pemutar YouTube"></div></div>
+              <div class="now-playing-copy"><div class="track-identity"><strong id="current-title">Belum ada lagu</strong><span id="current-artist">Musikmu menunggu.</span></div><span id="playing-mark" class="playing-mark" aria-hidden="true">•••</span></div>
+              <p id="player-status" class="player-status" role="status">Pencarian katalog tersedia setelah server dijalankan.</p>
+              <p class="player-disclaimer">Pemutaran memakai pemutar YouTube resmi yang tetap terlihat. Iklan, batas wilayah, dan kebijakan embed mengikuti YouTube.</p>
+            </section>
+            <section class="up-next-card"><div class="section-heading compact"><div><p class="eyebrow">ANTREAN</p><h2>Selanjutnya.</h2></div><button class="text-button" data-page="queue">Lihat semua ↗</button></div><div id="up-next-list" class="up-next-list empty-message">Belum ada lagu di antrean.</div></section>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>RYMUSIX<span class="footer-dot">.</span></span><span>Katalog YouTube Music · Pemutaran melalui YouTube</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-navigation" aria-label="Navigasi seluler"></nav>
+  <section id="playback-dock" class="playback-dock" hidden aria-label="Kontrol pemutaran">
+    <div class="dock-track"><img id="dock-artwork" alt="" hidden><div><strong id="dock-title">Belum ada lagu</strong><span id="dock-artist"></span></div></div>
+    <div class="dock-controls"><button id="dock-previous" type="button" aria-label="Putar ulang">↶</button><button id="dock-toggle" class="dock-play" type="button" aria-label="Putar atau jeda">▶</button><button id="dock-next" type="button" aria-label="Lagu berikutnya">↠</button></div>
+    <div class="dock-progress"><span id="current-time">0:00</span><input id="progress-range" type="range" min="0" max="100" value="0" step="1" aria-label="Posisi lagu"><span id="total-time">0:00</span></div>
+  </section>
+
+  <dialog id="settings-dialog" class="settings-dialog">
+    <form method="dialog" class="dialog-header"><div><p class="eyebrow">PENGATURAN</p><h2>Atur navigasi.</h2></div><button class="icon-button" value="cancel" aria-label="Tutup">×</button></form>
+    <p class="dialog-help">Tampilkan empat atau lima menu. Beranda selalu pertama.</p>
+    <label class="count-select" for="nav-count">Jumlah menu<select id="nav-count"><option value="4">4 menu</option><option value="5">5 menu</option></select></label>
+    <div id="nav-options" class="nav-options"></div>
+    <div class="dialog-actions"><button id="cancel-settings" class="text-button" type="button">Batal</button><button id="save-settings" class="primary-button" type="button">Simpan</button></div>
+  </dialog>
+  <dialog id="playlist-dialog" class="settings-dialog">
+    <form id="playlist-form"><div class="dialog-header"><div><p class="eyebrow">KOLEKSI PRIBADI</p><h2>Playlist baru.</h2></div><button id="close-playlist" class="icon-button" type="button" aria-label="Tutup">×</button></div><label for="playlist-name">Nama playlist</label><input id="playlist-name" maxlength="48" placeholder="Misalnya: Malam yang tenang" required><div class="dialog-actions"><button id="cancel-playlist" class="text-button" type="button">Batal</button><button class="primary-button" type="submit">Buat playlist</button></div></form>
+  </dialog>
+  <p id="app-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>
