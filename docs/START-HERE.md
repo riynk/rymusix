@@ -25,9 +25,10 @@ npm test
 
 ## Yang tersedia di fondasi ini
 
-- Pencarian lagu dari katalog YouTube Music melalui adapter `youtubei.js` di server.
-- Pemutaran dalam halaman RYMUSIX memakai YouTube IFrame Player resmi yang tetap terlihat.
-- Antrean, suka, riwayat, dan playlist lokal pada browser/perangkat.
+- Pencarian lagu, album, artis, dan playlist dari katalog YouTube Music melalui adapter `youtubei.js` di server.
+- Pemutaran di halaman RYMUSIX memakai YouTube IFrame Player resmi yang tetap terlihat.
+- Antrean lokal dapat ditambah, dihapus, diurutkan, dan diputar berurutan.
+- Suka, riwayat pemutaran (dicatat setelah playback dimulai), dan playlist lokal; tujuan playlist dapat dipilih bila ada beberapa playlist.
 - Tema terang/gelap mengikuti preferensi sistem.
 - Navigasi 4 atau 5 menu; Beranda selalu pertama dan menu lain bisa diurutkan.
 - Shell PWA agar web mudah dipasang ke layar utama.
