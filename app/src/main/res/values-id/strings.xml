@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Koda</string>
     <string name="now_playing_channel_name">Sedang diputar</string>
     <string name="video_playback_channel_name">Pemutaran video</string>
 
@@ -23,61 +22,10 @@
     <string name="action_grant_permission">Berikan izin</string>
     <string name="unknown_artist">Artis tidak dikenal</string>
     <string name="untitled_song">Lagu tanpa judul</string>
-    <string name="label_playlist">Playlist</string>
-
-    <string name="tab_home">Beranda</string>
-    <string name="tab_search">Telusuri</string>
-    <string name="tab_subs">Subscription</string>
-    <string name="tab_library">Koleksi</string>
-
-    <string name="local_only_title">Mode khusus lokal aktif</string>
-    <string name="local_only_default_subtitle">Bagian ini butuh internet. Matikan mode khusus lokal di Setelan untuk memakainya.</string>
-    <string name="local_only_video_mode_subtitle">Mode video butuh internet. Matikan mode khusus lokal di Setelan untuk menonton video.</string>
-    <string name="local_only_video_search_subtitle">Penelusuran video butuh internet. Matikan mode khusus lokal di Setelan untuk menelusuri video.</string>
-    <string name="local_only_subscriptions_subtitle">Subscription butuh internet. Matikan mode khusus lokal di Setelan untuk melihatnya.</string>
-    <string name="local_only_video_library_subtitle">Koleksi video butuh internet. Matikan mode khusus lokal di Setelan untuk melihatnya.</string>
-    <string name="local_only_update_subtitle">Pemeriksaan pembaruan butuh internet. Matikan mode khusus lokal di Setelan untuk memeriksa pembaruan.</string>
-
-    <string name="crash_dialog_title">Koda crash pada sesi sebelumnya</string>
-    <string name="crash_dialog_message">Terjadi masalah pada sesi terakhir Anda. Anda bisa mengirim laporan bug dengan detailnya - tidak ada yang keluar dari perangkat Anda kecuali Anda memilih untuk membagikannya.</string>
-    <string name="crash_dialog_view_report">Lihat &amp; laporkan</string>
-    <string name="crash_dialog_not_now">Nanti saja</string>
-
-    <string name="permission_required_title">Izin diperlukan untuk memuat lagu</string>
-
-    <string name="home_section_recent_albums">Album terbaru</string>
-    <string name="home_section_jump_back_in">Lanjutkan</string>
     <string name="your_mix_line1">Mix</string>
     <string name="your_mix_line2">kamu</string>
     <string name="update_badge_version">v%1$s</string>
     <string name="artists_joined">%1$s, %2$s</string>
-    <string name="cd_profile">Profil</string>
-    <string name="cd_downloads">Download</string>
-    <string name="cd_settings">Setelan</string>
-    <string name="cd_play">Putar</string>
-    <string name="cd_pause">Jeda</string>
-    <string name="cd_next">Berikutnya</string>
-    <string name="cd_album_art">Sampul album</string>
-    <string name="cd_show_all">Tampilkan semua: %1$s</string>
-
-    <string name="spotlight_quick_picks">Pilihan cepat</string>
-    <string name="spotlight_your_playlists">Playlist kamu</string>
-    <string name="spotlight_from_your_library">Dari koleksimu</string>
-    <string name="spotlight_caption_liked">Dari lagu yang kamu sukai</string>
-    <string name="spotlight_caption_recent">Dari yang baru saja kamu putar</string>
-    <string name="shortcut_liked_songs">Lagu yang disukai</string>
-    <string name="filter_all">Semua</string>
-    <string name="filter_liked">Disukai</string>
-    <string name="filter_recent">Terbaru</string>
-    <string name="filter_playlists">Playlist</string>
-    <string name="spotlight_empty_no_liked">Belum ada lagu yang disukai</string>
-    <string name="spotlight_empty_no_recent">Belum ada yang diputar</string>
-    <string name="spotlight_empty_no_playlists">Belum ada playlist</string>
-    <string name="spotlight_empty_generic">Belum ada apa pun di sini</string>
-    <string name="spotlight_hint_liked">Lagu yang kamu sukai akan terkumpul di sini.</string>
-    <string name="spotlight_hint_playlists">Playlist yang kamu buat atau simpan muncul di sini.</string>
-    <string name="spotlight_hint_all">Putar sesuatu dan berandamu akan terisi.</string>
-
     <string name="sleep_timer_title">Timer tidur</string>
     <string name="sleep_timer_status_track">Lagu ini</string>
     <string name="sleep_timer_detail_track">Pemutaran berhenti saat lagu yang sedang diputar selesai</string>
@@ -86,11 +34,6 @@
     <string name="sleep_timer_end_of_track">Akhir lagu ini</string>
     <string name="sleep_timer_turn_off">Matikan</string>
 
-    <string name="cd_switch_to_music">Beralih ke mode musik</string>
-    <string name="cd_switch_to_video">Beralih ke mode video</string>
-    <string name="cd_drag_to_reorder">Tarik untuk mengurutkan ulang</string>
-    <string name="cd_favorite">Favorit</string>
-    <string name="cd_clear_search">Hapus penelusuran</string>
     <string name="queue_removed_snackbar">%1$s dihapus</string>
 
     <string name="song_options_play_next">Putar berikutnya</string>
@@ -120,35 +63,9 @@
     <string name="video_options_not_interested">Tidak tertarik</string>
     <string name="video_options_dont_recommend_channel">Jangan rekomendasikan channel ini</string>
     <string name="video_options_dont_recommend_channel_name">Jangan rekomendasikan %1$s</string>
-    <string name="cd_back">Kembali</string>
     <string name="search_playlists_placeholder">Telusuri playlist</string>
     <string name="no_playlist_matches">Tidak ada playlist yang cocok dengan \"%1$s\"</string>
     <string name="no_playlists_yet_hint">Belum ada playlist. Buat satu dan video ini langsung masuk ke dalamnya.</string>
-    <string name="cd_saved">Tersimpan</string>
-    <string name="cd_couldnt_save">Tidak bisa menyimpan</string>
-    <string name="cd_in_this_playlist">Ada di playlist ini</string>
-
-    <string name="settings_section_you">Anda</string>
-    <string name="settings_section_look_and_feel">Tampilan</string>
-    <string name="settings_section_playback_and_content">Pemutaran dan konten</string>
-    <string name="settings_section_system">Sistem</string>
-    <string name="settings_section_about">Tentang</string>
-    <string name="settings_account">Akun</string>
-    <string name="settings_appearance">Tampilan</string>
-    <string name="settings_player">Pemutar</string>
-    <string name="settings_playback_and_quality">Pemutaran dan kualitas</string>
-    <string name="settings_content_and_feeds">Konten dan feed</string>
-    <string name="settings_subscriptions">Subscription</string>
-    <string name="settings_storage_and_cache">Penyimpanan dan cache</string>
-    <string name="settings_notifications">Notifikasi</string>
-    <string name="settings_local_library">Koleksi lokal</string>
-    <string name="settings_backup_and_restore">Backup dan pulihkan</string>
-    <string name="settings_advanced">Lanjutan</string>
-    <string name="settings_advanced_value_xiaomi">Direkomendasikan di perangkat ini</string>
-    <string name="settings_advanced_value_other">Perbaikan pemindaian dan baterai</string>
-    <string name="settings_version_subtitle">Versi %1$s (%2$d)</string>
-    <string name="sp_prefer_hdr">Prioritaskan video HDR</string>
-    <string name="sp_prefer_hdr_sub">Gunakan HDR hanya jika layar dan dekoder mendukungnya</string>
     <string name="vpc_quality_hdr">HDR</string>
     <string name="vpc_quality_standard">Standar</string>
 
@@ -162,8 +79,6 @@
     <string name="profile_session_expired">Sesi berakhir - ketuk untuk menyambung ulang</string>
     <string name="profile_on_this_device">Di perangkat ini</string>
     <string name="profile_youtube_account">Akun YouTube</string>
-    <string name="cd_active_profile">Profil aktif</string>
-    <string name="cd_remove_profile">Hapus %1$s</string>
     <string name="new_profile_dialog_title">Profil baru di perangkat ini</string>
     <string name="sign_out_confirm_title">Keluar dari %1$s?</string>
     <string name="remove_profile_confirm_title">Hapus %1$s?</string>
@@ -175,7 +90,6 @@
     <string name="fab_downloads">Download</string>
     <string name="fab_listening_history">Riwayat dengar</string>
     <string name="fab_statistics">Statistik</string>
-    <string name="cd_listening_stats">Statistik dengar</string>
     <string name="recently_played">Baru diputar</string>
     <string name="liked_songs">Lagu yang disukai</string>
     <string name="no_artists_yet">Belum ada artis</string>
@@ -240,17 +154,6 @@
     <string name="action_got_it">Mengerti</string>
     <string name="action_like">Suka</string>
     <string name="action_refresh">Muat ulang</string>
-    <string name="spotlight_new_for_you">Baru untukmu</string>
-    <string name="spotlight_new_for_you_caption">Lagu yang belum kamu putar, dari artis yang kamu dengarkan</string>
-    <string name="spotlight_discovery_empty">Belum ada saran baru</string>
-    <string name="spotlight_discovery_empty_sub">Putar dan sukai beberapa lagu lagi agar ini terisi.</string>
-    <string name="spotlight_albums_to_explore">Album untuk dijelajahi</string>
-    <string name="spotlight_albums_to_explore_sub">Rekaman penuh dari artis yang kamu putar</string>
-    <string name="spotlight_playlists_to_try">Playlist untuk dicoba</string>
-    <string name="spotlight_playlists_to_try_sub">Koleksi seputar yang kamu dengarkan</string>
-    <string name="spotlight_artists_for_you">Artis yang mungkin kamu suka</string>
-    <string name="spotlight_artists_for_you_sub">Belum ada di koleksimu</string>
-    <string name="filter_recommended">Untukmu</string>
     <string name="search_channels">Cari channel</string>
     <string name="song_options_not_interested">Tidak tertarik</string>
     <string name="song_options_not_interested_subtitle">Berhenti merekomendasikan lagu ini</string>
@@ -258,7 +161,6 @@
     <string name="song_options_speed">Kecepatan pemutaran</string>
     <string name="song_options_speed_value">%1$d%%</string>
     <string name="song_options_speed_normal">Kecepatan normal</string>
-    <string name="cd_speed_reset">Kembalikan ke kecepatan normal</string>
     <string name="np_tile_radio">Radio</string>
     <string name="np_tile_playlist">Playlist</string>
     <string name="np_tile_like">Suka</string>
@@ -269,8 +171,6 @@
     <string name="np_pill_block">Jangan rekomendasikan</string>
     <string name="np_volume">Volume</string>
     <string name="np_volume_value">%1$d%%</string>
-    <string name="cd_volume_mute">Bisukan</string>
-    <string name="cd_volume_unmute">Bunyikan</string>
     <string name="ps_now_playing">Sedang Diputar</string>
     <string name="ps_lyrics">Lirik</string>
     <string name="ps_up_next">Berikutnya</string>
@@ -318,10 +218,6 @@
     <string name="vh_downloaded_hint">Video yang didownload akan muncul di sini</string>
     <string name="vl_watch_history">Riwayat Tonton</string>
     <string name="vl_library_sub">Playlist, riwayat, dan video tersimpanmu</string>
-    <string name="liked_videos">Video yang Disukai</string>
-    <string name="history">Riwayat</string>
-    <string name="view_all">Lihat semua</string>
-    <string name="your_playlists">Playlist-mu</string>
     <string name="action_new">Baru</string>
     <string name="vl_no_playlists_hint">Belum ada playlist. Ketuk Baru untuk membuatnya.</string>
     <string name="vl_target_youtube">YouTube</string>
