@@ -35,7 +35,7 @@ npm test
 
 ## Batas integrasi musik
 
-Pencarian lagu, album, artis, dan playlist memakai antarmuka internal YouTube melalui library komunitas, bukan API YouTube Music resmi. Bentuk respons dan akses upstream dapat berubah. Album, artis, dan playlist ditampilkan sebagai hasil katalog dan tautan detailnya dibuka di YouTube Music; halaman detail penuh belum tersedia di RYMUSIX. Audio tidak diunduh, tidak diproksi, tidak diekstrak, dan tidak disembunyikan dari pemutar YouTube. Karena itu pemutaran RYMUSIX saat ini bukan mesin audio mandiri seperti Koda.
+Pencarian lagu, album, artis, dan playlist memakai antarmuka internal YouTube melalui library komunitas, bukan API YouTube Music resmi. Bentuk respons dan akses upstream dapat berubah. Album, artis, dan playlist ditampilkan sebagai hasil katalog; tindakan utamanya mencari lagu terkait di RYMUSIX. Halaman detail penuh dan daftar lagu belum tersedia di dalam aplikasi. Audio tidak diunduh, tidak diproksi, tidak diekstrak, dan tidak disembunyikan dari pemutar YouTube. Karena itu pemutaran RYMUSIX saat ini bukan mesin audio mandiri seperti Koda.
 
 Login Google, penautan sesi YouTube Music, dan sinkronisasi perpustakaan privat belum diimplementasikan. Login Google sendiri tidak otomatis memberi izin untuk memutar musik atau membaca seluruh data privat YouTube Music.
 
