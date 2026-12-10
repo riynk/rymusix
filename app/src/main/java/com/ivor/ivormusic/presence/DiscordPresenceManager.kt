@@ -5,7 +5,6 @@ import android.os.SystemClock
 import com.ivor.ivormusic.data.IncognitoMode
 import com.ivor.ivormusic.data.ThemePreferences
 import com.ivor.ivormusic.util.KLog
-import com.ivor.ivormusic.widget.PlayerWidgetSnapshot
 import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +22,7 @@ import kotlinx.coroutines.sync.withLock
  * activity. Video playback never reaches this class.
  *
  * Koda has no DI framework, so this is a process singleton started from
- * `IvorMusicApplication`, and its playback feed is the widget snapshot
+ * `IvorMusicApplication`, and its playback feed is a UI-independent playback snapshot
  * `MusicService` already publishes on every player event - the one place that
  * cannot be wrong about it - rather than a new MediaController bind per push.
  *
@@ -61,7 +60,7 @@ object DiscordPresenceManager {
 
     /** The switch is on and Incognito is off. False until the flows report. */
     @Volatile private var allowed = false
-    @Volatile private var lastSnapshot: PlayerWidgetSnapshot? = null
+    @Volatile private var lastSnapshot: PlaybackSnapshot? = null
 
     // Everything below is guarded by [lock].
     private var transport: DiscordTransport? = null
@@ -101,9 +100,9 @@ object DiscordPresenceManager {
 
     /**
      * Feeds one playback snapshot in. Called from `MusicService` beside the
-     * widget publish; never blocks the caller.
+     * player changes; never blocks the caller.
      */
-    fun onSnapshot(snapshot: PlayerWidgetSnapshot) {
+    fun onSnapshot(snapshot: PlaybackSnapshot) {
         lastSnapshot = snapshot
         scope?.launch { evaluate() }
     }
