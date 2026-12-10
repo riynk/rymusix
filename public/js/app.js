@@ -273,14 +273,39 @@ function toggleLike(track) {
   announce(isLiked(track) ? "Lagu disukai." : "Lagu dihapus dari daftar disukai.");
 }
 function addTrackToPlaylist(track) {
+  state.pendingTrack = track;
   if (!state.playlists.length) {
     openPlaylistDialog();
-    state.pendingTrack = track;
     return;
   }
-  const playlist = state.playlists[0];
+  if (state.playlists.length === 1) {
+    addPendingTrackToPlaylist(state.playlists[0].id);
+    return;
+  }
+  const host = $("#playlist-picker-options");
+  host.replaceChildren();
+  for (const playlist of state.playlists) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "playlist-picker-option";
+    const name = document.createElement("strong");
+    name.textContent = playlist.name;
+    const count = document.createElement("span");
+    count.textContent = `${playlist.tracks.length} lagu`;
+    button.append(name, count);
+    button.addEventListener("click", () => addPendingTrackToPlaylist(playlist.id));
+    host.append(button);
+  }
+  $("#playlist-picker-dialog").showModal();
+}
+function addPendingTrackToPlaylist(playlistId) {
+  const playlist = state.playlists.find((item) => item.id === playlistId);
+  const track = state.pendingTrack;
+  if (!playlist || !track) return;
   if (!playlist.tracks.some((item) => item.id === track.id)) playlist.tracks.push(track);
+  state.pendingTrack = null;
   saveAll();
+  $("#playlist-picker-dialog").close();
   announce(`Ditambahkan ke ${playlist.name}.`);
   renderPlaylists();
 }
@@ -452,8 +477,11 @@ function bindEvents() {
     event.preventDefault();
     createPlaylist($("#playlist-name").value);
   });
-  $("#close-playlist").addEventListener("click", () => $("#playlist-dialog").close());
-  $("#cancel-playlist").addEventListener("click", () => $("#playlist-dialog").close());
+  $("#close-playlist").addEventListener("click", () => { state.pendingTrack = null; $("#playlist-dialog").close(); });
+  $("#cancel-playlist").addEventListener("click", () => { state.pendingTrack = null; $("#playlist-dialog").close(); });
+  $("#close-playlist-picker").addEventListener("click", () => { state.pendingTrack = null; $("#playlist-picker-dialog").close(); });
+  $("#cancel-playlist-picker").addEventListener("click", () => { state.pendingTrack = null; $("#playlist-picker-dialog").close(); });
+  $("#new-playlist-from-picker").addEventListener("click", () => { $("#playlist-picker-dialog").close(); openPlaylistDialog(); });
   $("#clear-queue").addEventListener("click", () => { state.queue = []; saveAll(); renderQueue(); });
   $("#open-settings").addEventListener("click", openSettings);
   $("#nav-count").addEventListener("change", renderSettings);
