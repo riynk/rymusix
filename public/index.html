@@ -59,7 +59,13 @@
 
             <section class="page-view" data-view="explore" hidden>
               <div class="section-heading"><div><p class="eyebrow">KATALOG YOUTUBE MUSIC</p><h2 id="search-heading">Cari sesuatu yang ingin didengar.</h2></div><span id="result-count" class="result-count"></span></div>
-              <p id="search-message" class="inline-message">Hasil pencarian akan muncul di sini.</p>
+              <div id="search-types" class="segmented-control search-types" role="group" aria-label="Jenis pencarian">
+                <button type="button" data-search-type="song" class="active" aria-pressed="true">Lagu</button>
+                <button type="button" data-search-type="album" aria-pressed="false">Album</button>
+                <button type="button" data-search-type="artist" aria-pressed="false">Artis</button>
+                <button type="button" data-search-type="playlist" aria-pressed="false">Playlist</button>
+              </div>
+              <p id="search-message" class="inline-message">Pilih jenis pencarian, lalu cari dari kolom di atas.</p>
               <div id="search-results" class="track-list"></div>
             </section>
 
@@ -113,6 +119,11 @@
   </dialog>
   <dialog id="playlist-dialog" class="settings-dialog">
     <form id="playlist-form"><div class="dialog-header"><div><p class="eyebrow">KOLEKSI PRIBADI</p><h2>Playlist baru.</h2></div><button id="close-playlist" class="icon-button" type="button" aria-label="Tutup">×</button></div><label for="playlist-name">Nama playlist</label><input id="playlist-name" maxlength="48" placeholder="Misalnya: Malam yang tenang" required><div class="dialog-actions"><button id="cancel-playlist" class="text-button" type="button">Batal</button><button class="primary-button" type="submit">Buat playlist</button></div></form>
+  </dialog>
+  <dialog id="playlist-picker-dialog" class="settings-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">KOLEKSI PRIBADI</p><h2>Tambahkan ke playlist.</h2></div><button id="close-playlist-picker" class="icon-button" type="button" aria-label="Tutup">×</button></div>
+    <div id="playlist-picker-options" class="playlist-picker-options"></div>
+    <div class="dialog-actions"><button id="cancel-playlist-picker" class="text-button" type="button">Batal</button><button id="new-playlist-from-picker" class="primary-button" type="button">＋ Playlist baru</button></div>
   </dialog>
   <p id="app-status" class="visually-hidden" role="status" aria-live="polite"></p>
 </body>
