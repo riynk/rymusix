@@ -1258,9 +1258,8 @@ class MusicService : MediaLibraryService() {
          *
          * It replaced three scattered pushAll calls whose coverage was the bug:
          * onIsPlayingChanged only fired on the *pause* edge, so starting
-         * playback left every widget showing a play glyph until something else
-         * happened to redraw it, and shuffle and repeat had no push at all, so
-         * the Quick controls toggles lit up only on the next track change.
+         * playback state out of step until the next player event, especially during
+         * buffering, seeking, and queue transitions.
          * onEvents carries the full set at once, which makes the list below
          * auditable rather than being whatever overrides happened to exist.
          */
