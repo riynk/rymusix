@@ -346,6 +346,11 @@ async function playTrack(track) {
     playerStatus.textContent = "Pemutar tidak dapat dimuat. Periksa koneksi atau ketersediaan embed.";
   }
 }
+function playPrevious() {
+  const previous = state.history.find((track) => track.id !== state.current?.id);
+  if (previous) playTrack(previous);
+  else if (state.current) player.replay();
+}
 function playNext() {
   const next = state.queue.shift();
   if (next) {
@@ -389,14 +394,17 @@ function renderResults(items, type = state.searchType) {
     const subtitle = document.createElement("span");
     subtitle.textContent = item.subtitle || labels[type];
     copy.append(title, subtitle);
-    const link = document.createElement("a");
-    link.className = "text-button catalog-open";
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Buka ↗";
-    link.setAttribute("aria-label", "Buka " + item.title + " di YouTube Music");
-    row.append(img, copy, link);
+    const related = document.createElement("button");
+    related.type = "button";
+    related.className = "text-button catalog-open";
+    related.textContent = "Cari lagu terkait →";
+    related.setAttribute("aria-label", "Cari lagu terkait dengan " + item.title);
+    related.addEventListener("click", () => {
+      const query = [item.title, item.subtitle].filter(Boolean).join(" ");
+      $("#search-input").value = query;
+      searchMusic(query, "song");
+    });
+    row.append(img, copy, related);
     host.append(row);
   }
 }
@@ -573,7 +581,7 @@ function bindEvents() {
     setPage(items.includes(state.page) ? state.page : "home");
   });
   $("#dock-toggle").addEventListener("click", () => player.toggle());
-  $("#dock-previous").addEventListener("click", () => player.replay());
+  $("#dock-previous").addEventListener("click", playPrevious);
   $("#dock-next").addEventListener("click", playNext);
   $("#progress-range").addEventListener("change", (event) => player.seek(Number(event.target.value)));
   document.addEventListener("keydown", (event) => {
