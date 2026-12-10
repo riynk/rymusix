@@ -21,4 +21,3 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "IvorMusic"
-include(":app")
