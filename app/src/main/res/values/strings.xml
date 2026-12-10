@@ -24,38 +24,11 @@
 
 
     <!-- Home screen widgets: picker labels and descriptions. -->
-    <string name="widget_tap_to_listen">Tap to listen</string>
-    <string name="widget_pulse_label">Pulse</string>
-    <string name="widget_pulse_description">What is playing, with play and skip; make it taller for a bigger cover</string>
-    <string name="widget_lineup_label">Lineup</string>
-    <string name="widget_lineup_description">What is playing and what is next; tap a track to jump</string>
-    <string name="widget_bloom_label">Bloom</string>
-    <string name="widget_bloom_description">Album art as a scalloped tile on your wallpaper, with play and next</string>
-    <string name="widget_orbit_label">Orbit</string>
-    <string name="widget_orbit_description">A round cover in a single cell</string>
 
     <!-- Widget content descriptions and in-widget copy. -->
-    <string name="widget_vinyl_label">Vinyl</string>
-    <string name="widget_vinyl_description">A record sliding out of its sleeve, turning while your music plays</string>
-    <string name="widget_pixel_label">Pixel</string>
-    <string name="widget_pixel_description">A pixel-art turntable that spins while your music plays</string>
-    <string name="widget_action_open_app">Open Koda</string>
-    <string name="widget_action_play">Play</string>
-    <string name="widget_action_pause">Pause</string>
-    <string name="widget_action_next">Next</string>
-    <string name="widget_action_previous">Previous</string>
-    <string name="widget_action_shuffle">Shuffle</string>
-    <string name="widget_action_repeat">Repeat</string>
-    <string name="widget_action_repeat_one">Repeat one</string>
-    <string name="widget_action_repeat_all">Repeat all</string>
-    <string name="widget_nothing_up_next">Nothing up next</string>
 
     <!-- Static sample content for the launcher picker previews (previewLayout).
         Never shown on an installed widget; the live Glance UI owns that. -->
-    <string name="widget_preview_title">Midnight Drive</string>
-    <string name="widget_preview_artist">Neon Coast</string>
-    <string name="widget_preview_next_1">Glasshouse</string>
-    <string name="widget_preview_next_2">Ultraviolet</string>
 
     <!-- Background upload check (#137): its notification channel and grouped title. -->
     <string name="upload_check_channel_name">New uploads</string>
