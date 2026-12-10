@@ -1,0 +1,60 @@
+name: Import Koda ZIP into RYM
+
+on:
+  push:
+    branches:
+      - RYM
+    paths:
+      - .github/workflows/import-koda.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koda-zip-import-rym
+  cancel-in-progress: false
+
+jobs:
+  import-koda:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RYM
+        uses: actions/checkout@v4
+        with:
+          ref: RYM
+          fetch-depth: 0
+
+      - name: Download Koda beta ZIP
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://github.com/Ivorisnoob/Koda/archive/refs/heads/beta.zip \
+            --output /tmp/koda-beta.zip
+          mkdir -p /tmp/koda-unpacked
+          unzip -q /tmp/koda-beta.zip -d /tmp/koda-unpacked
+          SRC="$(find /tmp/koda-unpacked -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -n "$SRC"
+          test -d "$SRC"
+
+      - name: Replace RYM contents with ZIP contents
+        run: |
+          set -euo pipefail
+          SRC="$(find /tmp/koda-unpacked -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/workflows/import-koda.yml' \
+            "$SRC/" ./
+
+      - name: Commit imported source as riynk
+        run: |
+          set -euo pipefail
+          git config user.name "riyank azis"
+          git config user.email "riynkazis@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No file changes to import."
+            exit 0
+          fi
+          git commit -m "Import Koda beta ZIP into RYM"
+          git push origin HEAD:RYM
